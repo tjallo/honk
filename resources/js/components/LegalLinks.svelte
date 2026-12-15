@@ -1,6 +1,7 @@
 <script lang="ts">
     import { t } from '@/lib/i18n';
     import { Link, page } from '@inertiajs/svelte';
+    import LanguageSwitch from '@/components/LanguageSwitch.svelte';
     import { privacy, terms } from '@/routes';
 </script>
 
@@ -12,3 +13,4 @@
         <a href="{page.props.repositoryUrl}/issues/new/choose" class="hover:underline" target="_blank" rel="noopener noreferrer">{t('Report a problem')}</a>
     {/if}
 </nav>
+<div class="flex justify-center"><LanguageSwitch /></div>

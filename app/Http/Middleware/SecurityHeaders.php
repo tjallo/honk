@@ -36,7 +36,8 @@ final class SecurityHeaders
     {
         $endpoint = config('filesystems.disks.s3_public.endpoint');
         $files = $this->origin(is_string($endpoint) ? $endpoint : '');
-        $turnstile = $request->routeIs('register', 'login', 'password.request') && Turnstile::siteKey() !== null ? ' https://challenges.cloudflare.com' : '';
+        // On every page: in-app navigation keeps the policy of the page the visit started on.
+        $turnstile = Turnstile::siteKey() !== null ? ' https://challenges.cloudflare.com' : '';
 
         return implode('; ', [
             "default-src 'self'",

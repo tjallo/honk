@@ -9,6 +9,7 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Http\Middleware\EnsureNotSuspended;
 use App\Http\Middleware\GuardRegistration;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Responses\PasswordConfirmedResponse as ConfirmedResponse;
 use App\Models\User;
 use App\Support\Turnstile;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -20,6 +21,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use Laravel\Fortify\Contracts\PasswordConfirmedResponse;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
@@ -32,6 +34,7 @@ final class FortifyServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(FortifyLoginRequest::class, LoginRequest::class);
+        $this->app->singleton(PasswordConfirmedResponse::class, ConfirmedResponse::class);
     }
 
     /**

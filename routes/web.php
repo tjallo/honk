@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LegalController;
 use App\Http\Middleware\EnsureTwoFactorEnabled;
 use App\Modules\Documents\Http\Controllers\DocumentController;
@@ -27,6 +28,7 @@ Route::get('health', HealthController::class)->middleware('throttle:30,1')->name
 Route::get('privacy', [LegalController::class, 'privacy'])->name('privacy');
 Route::get('terms', [LegalController::class, 'terms'])->name('terms');
 Route::get('/', LandingController::class)->name('welcome');
+Route::post('language', [LanguageController::class, 'update'])->middleware('throttle:30,1')->name('language.update');
 
 Route::middleware(['auth', 'verified', EnsureTwoFactorEnabled::class])->group(function () {
     Route::get('home', HomeController::class)->name('home');

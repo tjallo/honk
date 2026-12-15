@@ -18,10 +18,12 @@ final class SetLocale
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
+        $supported = array_column(Locale::cases(), 'value');
+        $chosen = $request->cookie('locale');
 
         app()->setLocale($user instanceof User
             ? $user->locale
-            : (string) $request->getPreferredLanguage(array_column(Locale::cases(), 'value')));
+            : (is_string($chosen) && in_array($chosen, $supported, true) ? $chosen : (string) $request->getPreferredLanguage($supported)));
 
         return $next($request);
     }
