@@ -7,6 +7,7 @@ namespace App\Actions\Fortify;
 use App\Concerns\PasswordValidationRules;
 use App\Models\User;
 use App\Modules\Ledger\Models\Category;
+use App\Modules\Vehicles\Models\FuelGrade;
 use App\Support\Locale;
 use App\Support\Region;
 use Illuminate\Support\Facades\DB;
@@ -52,6 +53,7 @@ final class CreateNewUser implements CreatesNewUsers
             $user->save();
 
             $user->categories()->createMany(Category::DEFAULTS);
+            $user->fuelGrades()->createMany(FuelGrade::defaults());
 
             return $user;
         });

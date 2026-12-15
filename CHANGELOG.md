@@ -4,6 +4,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Fuel grades belong to a fuel type, and every user starts with defaults for petrol, diesel and LPG (existing users get them through a migration; their own grades are kept). The fill-up form offers the grades that fit the vehicle's fuel.
+
+### Removed
+
+- The Home Assistant webhook notification channel. Email and in-app reminders stay; external channels return later.
+
 ## [1.0.0]
 
 ### Added
