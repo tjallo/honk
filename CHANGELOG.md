@@ -4,32 +4,22 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-### Added
+## [1.0.0] - 2026-12-15
 
-- Fuel grades belong to a fuel type, and every user starts with defaults for petrol, diesel and LPG (existing users get them through a migration; their own grades are kept). The fill-up form offers the grades that fit the vehicle's fuel.
-
-- Cloudflare Turnstile on login and password reset requests as well as registration (the same two keys; off when they are not set). The widget asks for a fresh token after every submit.
-- Rate limits: per address on login (20 a minute) and on reset requests and reset confirmations (10 an hour); per email on reset requests (3 an hour); per account on verification emails (5 an hour), the notification test mail (5 an hour), and on changing the password, profile or deleting the account (10 a minute).
-
-### Changed
-
-- Downloading your data is limited to once a day per account (it was three times an hour).
-
-### Removed
-
-- The Home Assistant webhook notification channel. Email and in-app reminders stay; external channels return later.
-
-## [1.0.0]
+First release.
 
 ### Added
 
 - Vehicles (cars and motorcycles), fuel entries with consumption, odometer readings, maintenance records and service intervals.
+- Fuel grades per fuel type (E10, B7, ...): every user starts with defaults for petrol, diesel and LPG and can add their own, and the fill-up form offers the grades that fit the vehicle's fuel.
 - Costs and recurring costs, with categories and per-kilometre statistics.
-- Documents with expiry reminders; photos, PDFs, audio and video attached to vehicles and records, uploaded straight to S3-compatible storage, with image optimisation and thumbnails.
+- Documents with expiry reminders; photos, PDFs, audio and video attached to vehicles and records, uploaded straight to S3-compatible storage. Photos are downscaled, rotated, stripped of metadata (location included) and given thumbnails.
 - Reminders by email and in the app.
-- English and Dutch.
-- Open registration (off by default) with email verification, optional two-factor authentication, abuse protection and a Turnstile option.
+- English and Dutch; timezone and currency per user.
+- Open registration (off by default) with email verification, two-factor authentication (always for admins, optional or required for everyone else), a honeypot and timing check, and Cloudflare Turnstile on registration, login and password reset requests (off unless both keys are set).
+- Rate limits: per address on login and on password reset requests, per email on reset requests, per account on verification mails, the notification test mail, and on changing the password, the profile or deleting the account.
 - Per-user limits for vehicles, documents, file sizes and storage.
 - Admin area: users, suspension, quotas, audit log and instance overview.
-- Data export, full account deletion, privacy and terms pages (drafts for the operator to review).
-- Self-hosting with Docker Compose, optional Postgres, `/health` endpoint and backup script.
+- Data export (once a day), full account deletion, privacy and terms pages (drafts for the operator to review).
+- The running version is shown under the settings menu.
+- Self-hosting with Docker Compose, SQLite or Postgres, a `/health` endpoint and a backup script.
