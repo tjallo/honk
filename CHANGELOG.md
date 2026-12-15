@@ -4,6 +4,18 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
+### Added
+
+- The privacy policy and terms of use (English and Dutch) are linked in the settings menu.
+- The privacy policy explains the optional Cloudflare Turnstile bot check and what happens after a data breach.
+- `docs/security-incidents.md`: a short checklist for operators who have to handle a data breach.
+
+### Changed
+
+- Release images are built for `amd64` only.
+
 ## [1.0.0] - 2026-12-15
 
 First release.

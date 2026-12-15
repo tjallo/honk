@@ -37,6 +37,12 @@ return [
                 ],
             ],
             [
+                'heading' => 'Bot check',
+                'body' => [
+                    'The sign-up, login and password reset forms can use Cloudflare Turnstile to keep bots out. When it is on, Cloudflare receives your IP address and some browser details to run the check.',
+                ],
+            ],
+            [
                 'heading' => 'How long we keep it',
                 'body' => [
                     'Your data stays until you delete your account. Accounts that never verified their email address are removed after 7 days. Administrator action logs are kept for 2 years. Backups are rotated and disappear within 30 days.',
@@ -46,6 +52,12 @@ return [
                 'heading' => 'Your rights',
                 'body' => [
                     'You can export your data and delete your account yourself in the settings. You can also ask us to access or correct your data. If you are unhappy about how your data is handled, you can complain to your national data protection authority (in the Netherlands: the Autoriteit Persoonsgegevens).',
+                ],
+            ],
+            [
+                'heading' => 'If something goes wrong',
+                'body' => [
+                    'If your data is exposed, lost or changed without permission, we stop it, find out what happened and report it to the data protection authority when the law requires. If there is a high risk for you, we tell you directly and say what you can do.',
                 ],
             ],
             [

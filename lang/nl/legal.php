@@ -37,6 +37,12 @@ return [
                 ],
             ],
             [
+                'heading' => 'Botcontrole',
+                'body' => [
+                    'De formulieren voor registreren, inloggen en wachtwoord herstellen kunnen Cloudflare Turnstile gebruiken om bots buiten te houden. Als dat aan staat, ontvangt Cloudflare je IP-adres en wat browsergegevens om de controle uit te voeren.',
+                ],
+            ],
+            [
                 'heading' => 'Hoe lang we het bewaren',
                 'body' => [
                     'Je gegevens blijven bewaard tot je je account verwijdert. Accounts waarvan het e-mailadres nooit is bevestigd, worden na 7 dagen verwijderd. Logboeken van beheerdersacties bewaren we 2 jaar. Back-ups worden geroteerd en verdwijnen binnen 30 dagen.',
@@ -46,6 +52,12 @@ return [
                 'heading' => 'Je rechten',
                 'body' => [
                     'Je kunt je gegevens zelf exporteren en je account zelf verwijderen in de instellingen. Je kunt ons ook vragen je gegevens in te zien of te corrigeren. Ben je ontevreden over hoe met je gegevens wordt omgegaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.',
+                ],
+            ],
+            [
+                'heading' => 'Als er iets misgaat',
+                'body' => [
+                    'Als je gegevens zonder toestemming worden blootgelegd, kwijtraken of veranderen, stoppen we dat, zoeken we uit wat er is gebeurd en melden we het bij de toezichthouder als de wet dat vraagt. Is er een hoog risico voor jou, dan vertellen we het je direct en zeggen we wat je kunt doen.',
                 ],
             ],
             [

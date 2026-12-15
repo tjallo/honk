@@ -7,6 +7,7 @@
     import { Separator } from '@/components/ui/separator';
     import { currentUrlState } from '@/lib/currentUrl.svelte';
     import { toUrl } from '@/lib/utils';
+    import { privacy, terms } from '@/routes';
     import { edit as editAppearance } from '@/routes/appearance';
     import { index as categories } from '@/routes/categories';
     import { index as fuelGrades } from '@/routes/fuel-grades';
@@ -60,6 +61,14 @@
         {
             title: msg('Export your data'),
             href: editExport(),
+        },
+        {
+            title: msg('Privacy policy'),
+            href: privacy(),
+        },
+        {
+            title: msg('Terms of use'),
+            href: terms(),
         },
     ];
 

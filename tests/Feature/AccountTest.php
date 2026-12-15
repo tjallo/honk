@@ -99,4 +99,5 @@ test('the legal pages are public and show the operator', function () {
         ->where('title', 'Privacy policy')->where('sections.0.body.0', 'Acme Garage runs this Honk service and is responsible for your data. Questions, requests and complaints: help@acme.test.')
         ->has('sections.0.body', 1));
     $this->withHeader('Accept-Language', 'nl')->get(route('terms'))->assertOk()->assertInertia(fn ($page) => $page->where('title', 'Gebruiksvoorwaarden'));
+    $this->withHeader('Accept-Language', 'nl')->get(route('privacy'))->assertOk()->assertInertia(fn ($page) => $page->where('title', 'Privacybeleid')->has('sections', 9));
 });
