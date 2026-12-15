@@ -41,9 +41,10 @@ test('a grade belongs to a fuel type or to every fuel', function () {
     $this->put(route('fuel-grades.update', $grade), ['name' => 'E85', 'fuel_type' => 'diesel']);
     expect($grade->refresh()->fuel_type)->toBe(FuelType::Diesel);
 
+    // Where NULL sorts differs per database, so look the grades up by name.
     $this->get(route('fuel-grades.index'))->assertInertia(fn (Assert $page) => $page
-        ->where('grades.0.fuel_type', null)
-        ->where('grades.1.fuel_type', 'diesel'));
+        ->where('grades', fn ($grades) => collect($grades)->pluck('fuel_type', 'name')->all() === ['Anything' => null, 'E85' => 'diesel']
+            || collect($grades)->pluck('fuel_type', 'name')->all() === ['E85' => 'diesel', 'Anything' => null]));
 });
 
 test('the defaults have unique names and only use fuel types that exist', function () {
