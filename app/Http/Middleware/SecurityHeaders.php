@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Support\Turnstile;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
@@ -35,7 +36,7 @@ final class SecurityHeaders
     {
         $endpoint = config('filesystems.disks.s3_public.endpoint');
         $files = $this->origin(is_string($endpoint) ? $endpoint : '');
-        $turnstile = $request->routeIs('register') && filled(config('honk.turnstile.site_key')) ? ' https://challenges.cloudflare.com' : '';
+        $turnstile = $request->routeIs('register', 'login', 'password.request') && Turnstile::siteKey() !== null ? ' https://challenges.cloudflare.com' : '';
 
         return implode('; ', [
             "default-src 'self'",

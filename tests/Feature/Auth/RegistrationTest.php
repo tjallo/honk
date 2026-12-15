@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Middleware\GuardRegistration;
 use App\Models\User;
+use App\Modules\Vehicles\Models\FuelGrade;
 use App\Notifications\VerifyEmailQueued;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Http;
@@ -67,7 +68,11 @@ test('registering creates an unverified user with default categories and sends a
         ->and($user->terms_accepted_at)->not->toBeNull()
         ->and($user->email_verified_at)->toBeNull()
         ->and($user->isAdmin())->toBeFalse()
-        ->and($user->categories()->count())->toBe(7);
+        ->and($user->categories()->count())->toBe(7)
+        ->and($user->fuelGrades()->where('fuel_type', 'petrol')->pluck('name')->all())->toContain('E10 (95)', 'E5 (98)')
+        ->and($user->fuelGrades()->where('fuel_type', 'diesel')->pluck('name')->all())->toContain('B7', 'HVO100')
+        ->and($user->fuelGrades()->where('fuel_type', 'lpg')->count())->toBe(1)
+        ->and($user->fuelGrades()->count())->toBe(count(FuelGrade::defaults()));
     $this->assertAuthenticatedAs($user);
     Notification::assertSentTo($user, VerifyEmailQueued::class);
 

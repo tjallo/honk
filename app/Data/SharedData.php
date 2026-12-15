@@ -17,5 +17,6 @@ final class SharedData extends Data
         public readonly bool $uploadsEnabled,
         public readonly int $unreadNotifications,
         public readonly string $locale,
+        public readonly string $version,
     ) {}
 }

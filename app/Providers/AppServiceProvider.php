@@ -46,6 +46,10 @@ final class AppServiceProvider extends ServiceProvider
             return Limit::perHour(config()->integer('honk.limits.uploads_per_hour'))->by($user instanceof User ? (string) $user->id : (string) $request->ip());
         });
 
+        // Per account, on actions that change the account or cost something.
+        RateLimiter::for('account', fn (Request $request): Limit => Limit::perMinute(10)->by(self::accountKey($request)));
+        RateLimiter::for('mail', fn (Request $request): Limit => Limit::perHour(5)->by(self::accountKey($request)));
+
         // One generous limit for everything a browser does; tighter ones sit on the sensitive routes.
         RateLimiter::for('web', function (Request $request): Limit {
             $user = $request->user();
@@ -87,5 +91,12 @@ final class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    private static function accountKey(Request $request): string
+    {
+        $user = $request->user();
+
+        return $user instanceof User ? 'user:'.$user->id : 'ip:'.$request->ip();
     }
 }

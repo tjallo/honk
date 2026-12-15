@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use App\Modules\Vehicles\Enums\FuelType;
 use App\Modules\Vehicles\Models\FuelGrade;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -25,6 +26,32 @@ test('fuel grades can be added, renamed and deleted', function () {
     $this->delete(route('fuel-grades.destroy', $grade))->assertSessionHasNoErrors();
 
     expect(FuelGrade::query()->count())->toBe(0);
+});
+
+test('a grade belongs to a fuel type or to every fuel', function () {
+    $this->post(route('fuel-grades.store'), ['name' => 'E85', 'fuel_type' => 'petrol'])->assertSessionHasNoErrors();
+    $this->post(route('fuel-grades.store'), ['name' => 'Anything', 'fuel_type' => ''])->assertSessionHasNoErrors();
+    $this->post(route('fuel-grades.store'), ['name' => 'Rocket fuel', 'fuel_type' => 'plutonium'])->assertSessionHasErrors('fuel_type');
+
+    expect(FuelGrade::query()->where('name', 'E85')->sole()->fuel_type)->toBe(FuelType::Petrol)
+        ->and(FuelGrade::query()->where('name', 'Anything')->sole()->fuel_type)->toBeNull()
+        ->and(FuelGrade::query()->count())->toBe(2);
+
+    $grade = FuelGrade::query()->where('name', 'E85')->sole();
+    $this->put(route('fuel-grades.update', $grade), ['name' => 'E85', 'fuel_type' => 'diesel']);
+    expect($grade->refresh()->fuel_type)->toBe(FuelType::Diesel);
+
+    // Where NULL sorts differs per database, so look the grades up by name.
+    $this->get(route('fuel-grades.index'))->assertInertia(fn (Assert $page) => $page
+        ->where('grades', fn ($grades) => collect($grades)->pluck('fuel_type', 'name')->all() === ['Anything' => null, 'E85' => 'diesel']
+            || collect($grades)->pluck('fuel_type', 'name')->all() === ['E85' => 'diesel', 'Anything' => null]));
+});
+
+test('the defaults have unique names and only use fuel types that exist', function () {
+    $names = array_column(FuelGrade::defaults(), 'name');
+
+    expect($names)->toBe(array_values(array_unique($names)))
+        ->and(array_unique(array_column(FuelGrade::defaults(), 'fuel_type')))->each->toBeIn(array_column(FuelType::cases(), 'value'));
 });
 
 test('a name is required and unique per user', function () {

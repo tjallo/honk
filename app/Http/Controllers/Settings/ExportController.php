@@ -12,6 +12,7 @@ use App\Modules\Vehicles\Enums\AttachmentStatus;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -25,6 +26,10 @@ final class ExportController extends Controller
 
     public function download(#[CurrentUser] User $user): StreamedResponse
     {
+        // Here and not as route middleware: throttle runs before the password check, so a visit that only
+        // asks for the password would already have used the day's download.
+        abort_if(! RateLimiter::attempt("export:{$user->id}", 1, fn (): bool => true, 86400), 429);
+
         $vehicles = DB::table('vehicles')->where('user_id', $user->id)->select('id');
         $maintenance = DB::table('maintenance_records')->whereIn('vehicle_id', $vehicles)->select('id');
 

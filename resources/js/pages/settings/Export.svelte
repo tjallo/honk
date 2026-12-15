@@ -32,5 +32,5 @@
             <a {...props} href={download.url()}>{t('Download my data')}</a>
         {/snippet}
     </Button>
-    <p class="text-sm text-muted-foreground">{t('You can do this three times per hour.')}</p>
+    <p class="text-sm text-muted-foreground">{t('You can do this once a day.')}</p>
 </div>

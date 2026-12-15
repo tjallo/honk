@@ -73,19 +73,23 @@ test('the export holds the user\'s data, none of anyone else\'s and no secrets',
         ->and($body)->not->toContain('two_factor');
 });
 
-test('the export needs a confirmed password, a login and is throttled', function () {
+test('the export needs a confirmed password and a login, and can be downloaded once a day', function () {
     $alice = User::factory()->withTwoFactor()->create();
     $this->get(route('export.download'))->assertRedirect(route('login'));
     $this->actingAs($alice)->get(route('export.download'))->assertRedirect(route('password.confirm'));
     $this->actingAs($alice)->get(route('export.edit'))->assertOk();
 
     $this->withSession(['auth.password_confirmed_at' => time()]);
-    $statuses = [];
-    foreach (range(1, 5) as $ignored) {
-        $response = $this->get(route('export.download'));
-        $statuses[] = $response->getStatusCode();
-    }
-    expect($statuses)->toContain(429)->and($statuses[0])->toBe(200);
+    $this->get(route('export.download'))->assertOk();
+    $this->get(route('export.download'))->assertStatus(429);
+
+    $this->travel(23)->hours();
+    $this->withSession(['auth.password_confirmed_at' => now()->getTimestamp()]);
+    $this->get(route('export.download'))->assertStatus(429);
+
+    $this->travel(2)->hours();
+    $this->withSession(['auth.password_confirmed_at' => now()->getTimestamp()]);
+    $this->get(route('export.download'))->assertOk();
 });
 
 test('the legal pages are public and show the operator', function () {

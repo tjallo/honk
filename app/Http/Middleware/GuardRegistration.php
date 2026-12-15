@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Support\Turnstile;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
@@ -84,23 +84,7 @@ final class GuardRegistration
 
     private function verifyTurnstile(Request $request): void
     {
-        $secret = config('honk.turnstile.secret');
-
-        if (blank($secret) || blank(config('honk.turnstile.site_key'))) {
-            return;
-        }
-
-        try {
-            $passed = Http::asForm()->timeout(5)->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-                'secret' => $secret,
-                'response' => $request->string('cf-turnstile-response')->toString(),
-                'remoteip' => $request->ip(),
-            ])->json('success') === true;
-        } catch (Throwable) {
-            $passed = false;
-        }
-
-        if (! $passed) {
+        if (! Turnstile::passes($request)) {
             throw ValidationException::withMessages(['email' => __('We could not verify that you are human. Try again.')]);
         }
     }

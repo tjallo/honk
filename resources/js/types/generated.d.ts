@@ -24,6 +24,7 @@ readonly sidebarOpen: boolean,
 readonly uploadsEnabled: boolean,
 readonly unreadNotifications: number,
 readonly locale: string,
+readonly version: string,
 };
 export type StorageKindData = {
 readonly kind: App.Modules.Vehicles.Enums.AttachmentKind,
@@ -302,6 +303,7 @@ readonly attachments: App.Modules.Vehicles.Data.AttachmentData[],
 export type FuelGradeData = {
 readonly id: number,
 readonly name: string,
+readonly fuel_type: App.Modules.Vehicles.Enums.FuelType | null,
 readonly in_use: boolean,
 };
 export type FuelGradesPageData = {

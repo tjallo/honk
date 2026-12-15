@@ -9,8 +9,8 @@
 <script lang="ts">
     import { t } from '@/lib/i18n';
     import { Form } from '@inertiajs/svelte';
-    import { onMount } from 'svelte';
     import AppHead from '@/components/AppHead.svelte';
+    import Turnstile from '@/components/Turnstile.svelte';
     import InputError from '@/components/InputError.svelte';
     import PasswordInput from '@/components/PasswordInput.svelte';
     import TextLink from '@/components/TextLink.svelte';
@@ -34,19 +34,6 @@
 
     let terms = $state(false);
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-    onMount(() => {
-        if (!turnstileSiteKey) {
-            return;
-        }
-
-        const script = document.createElement('script');
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-        script.async = true;
-        document.head.appendChild(script);
-
-        return () => script.remove();
-    });
 </script>
 
 <AppHead title={t('Create an account')} />
@@ -127,9 +114,7 @@
                 <input id="website" type="text" name="website" tabindex="-1" autocomplete="off" />
             </div>
 
-            {#if turnstileSiteKey}
-                <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
-            {/if}
+            <Turnstile siteKey={turnstileSiteKey} />
 
             <Button type="submit" class="mt-2 w-full" disabled={processing}>
                 {#if processing}<Spinner />{/if}

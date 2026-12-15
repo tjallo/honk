@@ -60,8 +60,23 @@
     const vehicle = $derived(
         vehicles.find((option) => option.id.toString() === vehicleId),
     );
+    // Grades for this vehicle's fuel, the ones for every fuel, and the one already on the entry.
+    const grades = $derived(
+        fuelGrades.filter(
+            (grade) =>
+                grade.fuel_type === null ||
+                grade.fuel_type === vehicle?.fuel_type ||
+                grade.id === entry?.fuel_grade_id,
+        ),
+    );
+    // A grade left over from another vehicle or fuel is not sent.
+    const chosenGrade = $derived(
+        grades.some((grade) => grade.id.toString() === gradeId)
+            ? gradeId
+            : 'none',
+    );
     const gradeName = $derived(
-        fuelGrades.find((grade) => grade.id.toString() === gradeId)?.name,
+        grades.find((grade) => grade.id.toString() === gradeId)?.name,
     );
     const big = 'h-12 text-lg';
 
@@ -158,7 +173,7 @@
         </div>
 
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {#if fuelGrades.length > 0}
+            {#if grades.length > 0}
                 <div class="grid content-start gap-2">
                     <Label for="fuel_grade_id">{t('Grade')}</Label>
                     <Select bind:value={gradeId}>
@@ -167,7 +182,7 @@
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="none" label={t('No grade')} />
-                            {#each fuelGrades as grade (grade.id)}
+                            {#each grades as grade (grade.id)}
                                 <SelectItem
                                     value={grade.id.toString()}
                                     label={grade.name}
@@ -181,7 +196,7 @@
             <input
                 type="hidden"
                 name="fuel_grade_id"
-                value={gradeId === 'none' ? '' : gradeId}
+                value={chosenGrade === 'none' ? '' : chosenGrade}
             />
             <div class="grid content-start gap-2">
                 <Label for="station">{t('Station')}</Label>
@@ -200,7 +215,7 @@
                 <InputError message={errors.station} />
             </div>
         </div>
-        {#if fuelGrades.length === 0}
+        {#if grades.length === 0}
             <Link
                 href={fuelGradesPage()}
                 class="block text-sm text-muted-foreground underline"
