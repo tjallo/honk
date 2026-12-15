@@ -18,13 +18,19 @@ test('pages carry security headers and a nonce based content security policy', f
     expect($this->get(route('login'))->headers->has('Content-Security-Policy'))->toBeTrue();
 });
 
-test('the file store is allowed in the policy and Turnstile only on the register page', function () {
+test('the file store is allowed in the policy and Turnstile only on the pages that use it', function () {
     config()->set('filesystems.disks.s3_public.endpoint', 'https://files.example.test');
     config()->set('honk.registration', true);
-    config()->set('honk.turnstile.site_key', 'key');
+    $policy = fn (string $route): string => (string) $this->get(route($route))->headers->get('Content-Security-Policy-Report-Only');
 
-    expect($this->get(route('login'))->headers->get('Content-Security-Policy-Report-Only'))->toContain('connect-src \'self\' https://files.example.test')->not->toContain('cloudflare')
-        ->and($this->get(route('register'))->headers->get('Content-Security-Policy-Report-Only'))->toContain('https://challenges.cloudflare.com');
+    expect($policy('login'))->toContain('connect-src \'self\' https://files.example.test')->not->toContain('cloudflare');
+
+    config()->set('honk.turnstile', ['site_key' => 'key', 'secret' => 'secret']);
+
+    expect($policy('login'))->toContain('https://challenges.cloudflare.com')
+        ->and($policy('register'))->toContain('https://challenges.cloudflare.com')
+        ->and($policy('password.request'))->toContain('https://challenges.cloudflare.com')
+        ->and($policy('privacy'))->not->toContain('cloudflare');
 });
 
 test('the health check reports ok, and fails generically when jobs are stuck', function () {

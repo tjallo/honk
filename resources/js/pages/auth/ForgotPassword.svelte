@@ -9,6 +9,7 @@
 <script lang="ts">
     import { Form } from '@inertiajs/svelte';
     import AppHead from '@/components/AppHead.svelte';
+    import Turnstile from '@/components/Turnstile.svelte';
     import InputError from '@/components/InputError.svelte';
     import TextLink from '@/components/TextLink.svelte';
     import { Button } from '@/components/ui/button';
@@ -20,8 +21,10 @@
 
     let {
         status = '',
+        turnstileSiteKey = null,
     }: {
         status?: string;
+        turnstileSiteKey?: string | null;
     } = $props();
 </script>
 
@@ -46,6 +49,10 @@
                     placeholder="email@example.com"
                 />
                 <InputError message={errors.email} />
+            </div>
+
+            <div class="mt-4">
+                <Turnstile siteKey={turnstileSiteKey} />
             </div>
 
             <div class="my-6 flex items-center justify-start">

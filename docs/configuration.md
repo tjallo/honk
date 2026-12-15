@@ -19,3 +19,19 @@ Settings are environment variables; `.env.example` (development) and `.env.selfh
 | `OPERATOR_NAME`, `OPERATOR_EMAIL`, `OPERATOR_ADDRESS` | empty | Shown on the legal pages; the email is also the Reply-To. |
 | `DB_JOURNAL_MODE`, `DB_SYNCHRONOUS` | unset | SQLite tuning (`WAL`, `NORMAL`) for busy instances. |
 | `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_PUBLIC_ENDPOINT`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | | The file store: internal address, address browsers use, credentials. |
+
+## Mail
+
+Verification and password reset mails need a real mail server; the default `MAIL_MAILER=log` only writes them to the log. Any SMTP provider works. For Resend, use its SMTP endpoint, with the API key as the password (no extra package):
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.resend.com
+MAIL_PORT=465
+MAIL_SCHEME=smtps
+MAIL_USERNAME=resend
+MAIL_PASSWORD=re_your_api_key
+MAIL_FROM_ADDRESS=noreply@your-domain.example
+```
+
+Verify the sending domain with the provider first (SPF, DKIM, and a DMARC record), or the mails land in spam.

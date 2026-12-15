@@ -18,11 +18,11 @@ Route::middleware(['auth', EnsureTwoFactorEnabled::class])->group(function () {
     Route::redirect('settings', '/settings/profile');
 
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('settings/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('settings/profile', [ProfileController::class, 'update'])->middleware('throttle:account')->name('profile.update');
 });
 
 Route::middleware(['auth', 'verified', EnsureTwoFactorEnabled::class])->group(function () {
-    Route::delete('settings/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::delete('settings/profile', [ProfileController::class, 'destroy'])->middleware('throttle:account')->name('profile.destroy');
     Route::inertia('settings/appearance', 'settings/Appearance')->name('appearance.edit');
     Route::get('settings/region', [RegionController::class, 'edit'])->name('region.edit');
     Route::patch('settings/region', [RegionController::class, 'update'])->name('region.update');
@@ -36,7 +36,7 @@ Route::middleware(['auth', 'verified', EnsureTwoFactorEnabled::class])->group(fu
 
     Route::get('settings/notifications', [NotificationSettingsController::class, 'edit'])->name('notification-settings.edit');
     Route::patch('settings/notifications', [NotificationSettingsController::class, 'update'])->name('notification-settings.update');
-    Route::post('settings/notifications/test', [NotificationSettingsController::class, 'test'])->name('notification-settings.test');
+    Route::post('settings/notifications/test', [NotificationSettingsController::class, 'test'])->middleware('throttle:mail')->name('notification-settings.test');
 
     Route::resource('settings/fuel-grades', FuelGradeController::class)
         ->parameters(['fuel-grades' => 'fuelGrade'])
@@ -51,6 +51,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('security.edit');
 
     Route::put('settings/password', [SecurityController::class, 'update'])
-        ->middleware('throttle:6,1')
+        ->middleware('throttle:account')
         ->name('user-password.update');
 });

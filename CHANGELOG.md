@@ -8,6 +8,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - Fuel grades belong to a fuel type, and every user starts with defaults for petrol, diesel and LPG (existing users get them through a migration; their own grades are kept). The fill-up form offers the grades that fit the vehicle's fuel.
 
+- Cloudflare Turnstile on login and password reset requests as well as registration (the same two keys; off when they are not set). The widget asks for a fresh token after every submit.
+- Rate limits: per address on login (20 a minute) and on reset requests and reset confirmations (10 an hour); per email on reset requests (3 an hour); per account on verification emails (5 an hour), the notification test mail (5 an hour), and on changing the password, profile or deleting the account (10 a minute).
+
 ### Removed
 
 - The Home Assistant webhook notification channel. Email and in-app reminders stay; external channels return later.

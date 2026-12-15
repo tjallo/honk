@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\EnsureNotSuspended;
+use App\Http\Middleware\GuardAuthForms;
 use App\Http\Middleware\GuardRegistration;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -35,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->appendToPriorityList(after: StartSession::class, append: SetLocale::class);
 
         $middleware->web(append: [
+            GuardAuthForms::class,
             SecurityHeaders::class,
             'throttle:web',
             EnsureNotSuspended::class,

@@ -10,6 +10,7 @@ use App\Http\Middleware\EnsureNotSuspended;
 use App\Http\Middleware\GuardRegistration;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Models\User;
+use App\Support\Turnstile;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -72,12 +73,13 @@ final class FortifyServiceProvider extends ServiceProvider
         Fortify::loginView(fn (Request $request) => Inertia::render('auth/Login', [
             'canResetPassword' => Features::enabled(Features::resetPasswords()),
             'canRegister' => config()->boolean('honk.registration'),
+            'turnstileSiteKey' => Turnstile::siteKey(),
             'status' => $request->session()->get('status'),
         ]));
 
         Fortify::registerView(fn () => Inertia::render('auth/Register', [
             'startedAt' => GuardRegistration::startedAt(),
-            'turnstileSiteKey' => config('honk.turnstile.secret') ? config('honk.turnstile.site_key') : null,
+            'turnstileSiteKey' => Turnstile::siteKey(),
             'locale' => app()->getLocale(),
         ]));
 
@@ -88,6 +90,7 @@ final class FortifyServiceProvider extends ServiceProvider
         ]));
 
         Fortify::requestPasswordResetLinkView(fn (Request $request) => Inertia::render('auth/ForgotPassword', [
+            'turnstileSiteKey' => Turnstile::siteKey(),
             'status' => $request->session()->get('status'),
         ]));
 
