@@ -25,6 +25,10 @@ Everything below must pass:
 - A route with an id in the URL goes into `isolationCases()` in `tests/Feature/IsolationTest.php`, so that users can never reach each other's data.
 - Keep pull requests small and say what you tested. Add screenshots for UI changes (phone and desktop).
 
+## Releasing
+
+Maintainers: add a `## [x.y.z]` section to `CHANGELOG.md`, then tag that commit on `main` with `x.y.z` (or `vx.y.z`) and push the tag. The pipeline runs the checks, builds the multi-architecture image (`x.y.z` and `latest` on GHCR) and creates the GitHub release from the changelog section, or from the generated notes when there is none. Ordinary pushes to `main` build `amd64` only.
+
 ## Security
 
 Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
