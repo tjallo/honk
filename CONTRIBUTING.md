@@ -27,7 +27,7 @@ Everything below must pass:
 
 ## Releasing
 
-Maintainers: add a `## [x.y.z]` section to `CHANGELOG.md`, then tag that commit on `main` with `x.y.z` (or `vx.y.z`) and push the tag. The pipeline runs the checks, builds the multi-architecture image (`x.y.z` and `latest` on GHCR) and creates the GitHub release from the changelog section, or from the generated notes when there is none. Ordinary pushes to `main` build `amd64` only.
+Maintainers: add a `## [x.y.z]` section to `CHANGELOG.md`, then tag that commit on `main` with `x.y.z` (or `vx.y.z`) and push the tag. The pipeline runs the checks, builds the `amd64` image (`x.y.z` and `latest` on GHCR) and creates the GitHub release from the changelog section, or from the generated notes when there is none.
 
 ## Security
 
