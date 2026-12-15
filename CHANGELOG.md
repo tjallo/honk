@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-16
+
+### Changed
+
+- Updated the front-end build tooling: `vite-plus` 1.10.0 (with its matching `vite` core) and the Rollup platform binaries 4.70.2.
+
 ## [1.3.0] - 2026-12-16
 
 ### Fixed
