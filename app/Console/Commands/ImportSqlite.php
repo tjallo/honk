@@ -111,8 +111,15 @@ final class ImportSqlite extends Command
         }
 
         foreach ($this->tablesInOrder() as $table) {
-            if (Schema::hasColumn($table, 'id')) {
-                DB::statement("select setval(pg_get_serial_sequence('\"{$table}\"', 'id'), coalesce(max(id), 1), max(id) is not null) from \"{$table}\"");
+            if (! Schema::hasColumn($table, 'id')) {
+                continue;
+            }
+
+            // Tables with a UUID key (notifications) have no sequence.
+            $sequence = DB::scalar("select pg_get_serial_sequence('\"{$table}\"', 'id')");
+
+            if (is_string($sequence)) {
+                DB::statement("select setval('{$sequence}', coalesce(max(id), 1), max(id) is not null) from \"{$table}\"");
             }
         }
     }

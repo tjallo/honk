@@ -10,6 +10,7 @@ use App\Modules\Vehicles\Jobs\DeleteStoredObjects;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 function seedAccount(User $user, string $marker): void
 {
@@ -22,7 +23,7 @@ function seedAccount(User $user, string $marker): void
         'original_name' => 'f.jpg', 'mime_type' => 'image/jpeg', 'kind' => 'image', 'size_bytes' => 10, 'status' => 'ready',
         'created_at' => now(), 'updated_at' => now(),
     ]);
-    DB::table('notifications')->insert(['id' => 'n-'.$marker, 'type' => 'x', 'notifiable_type' => $user->getMorphClass(), 'notifiable_id' => $user->id, 'data' => '{}', 'created_at' => now(), 'updated_at' => now()]);
+    DB::table('notifications')->insert(['id' => (string) Str::uuid(), 'type' => 'x', 'notifiable_type' => $user->getMorphClass(), 'notifiable_id' => $user->id, 'data' => '{}', 'created_at' => now(), 'updated_at' => now()]);
 }
 
 test('deleting an account leaves no row behind and queues the files', function () {

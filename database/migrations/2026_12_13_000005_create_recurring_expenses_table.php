@@ -22,10 +22,15 @@ return new class extends Migration
             $table->date('end_date')->nullable();
             $table->timestamps();
         });
+
+        Schema::table('expenses', function (Blueprint $table): void {
+            $table->foreign('recurring_expense_id')->references('id')->on('recurring_expenses')->nullOnDelete();
+        });
     }
 
     public function down(): void
     {
+        Schema::table('expenses', fn (Blueprint $table) => $table->dropForeign(['recurring_expense_id']));
         Schema::dropIfExists('recurring_expenses');
     }
 };

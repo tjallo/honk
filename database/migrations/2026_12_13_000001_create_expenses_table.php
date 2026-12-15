@@ -15,7 +15,8 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('category_id')->constrained();
             $table->foreignId('vehicle_id')->nullable()->constrained()->cascadeOnDelete();
-            $table->foreignId('recurring_expense_id')->nullable()->constrained()->nullOnDelete();
+            // The foreign key is added once recurring_expenses exists (Postgres needs the table first).
+            $table->unsignedBigInteger('recurring_expense_id')->nullable();
             $table->date('period_date')->nullable();
             $table->date('date');
             $table->integer('amount_cents');
