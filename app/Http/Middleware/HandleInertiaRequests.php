@@ -53,6 +53,7 @@ final class HandleInertiaRequests extends Middleware
             uploadsEnabled: Attachment::enabled(),
             unreadNotifications: $user instanceof User ? $user->unreadNotifications()->count() : 0,
             locale: app()->getLocale(),
+            version: config()->string('honk.version'),
         );
 
         return [

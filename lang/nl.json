@@ -642,7 +642,7 @@
     "Yearly": "Jaarlijks",
     "Yes": "Ja",
     "You are receiving this email because we received a password reset request for your account.": "Je krijgt deze e-mail omdat er een nieuw wachtwoord voor je account is aangevraagd.",
-    "You can do this three times per hour.": "Dit kan drie keer per uur.",
+    "You can do this once a day.": "Dit kan één keer per dag.",
     "You cannot remove the admin role from yourself or from the last admin.": "Je kunt de beheerdersrol niet weghalen bij jezelf of bij de laatste beheerder.",
     "You have not attached any files yet.": "Je hebt nog geen bestanden toegevoegd.",
     "You have reached the limit of :count document.|You have reached the limit of :count documents.": "Je hebt de limiet van :count document bereikt.|Je hebt de limiet van :count documenten bereikt.",

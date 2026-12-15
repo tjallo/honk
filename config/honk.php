@@ -14,6 +14,9 @@ return [
     |
     */
 
+    // Set by the image build to the release tag, or main-<commit> for other builds.
+    'version' => (string) env('APP_VERSION', 'dev'),
+
     'registration' => (bool) env('REGISTRATION_ENABLED', false),
 
     'require_two_factor' => (bool) env('REQUIRE_TWO_FACTOR', true),

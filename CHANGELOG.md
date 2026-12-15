@@ -11,6 +11,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Cloudflare Turnstile on login and password reset requests as well as registration (the same two keys; off when they are not set). The widget asks for a fresh token after every submit.
 - Rate limits: per address on login (20 a minute) and on reset requests and reset confirmations (10 an hour); per email on reset requests (3 an hour); per account on verification emails (5 an hour), the notification test mail (5 an hour), and on changing the password, profile or deleting the account (10 a minute).
 
+### Changed
+
+- Downloading your data is limited to once a day per account (it was three times an hour).
+
 ### Removed
 
 - The Home Assistant webhook notification channel. Email and in-app reminders stay; external channels return later.

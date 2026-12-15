@@ -30,7 +30,7 @@ Route::middleware(['auth', 'verified', EnsureTwoFactorEnabled::class])->group(fu
 
     Route::get('settings/export', [ExportController::class, 'edit'])->name('export.edit');
     Route::get('settings/export/download', [ExportController::class, 'download'])
-        ->middleware([RequirePassword::class, 'throttle:3,60'])->name('export.download');
+        ->middleware(RequirePassword::class)->name('export.download');
 
     Route::get('settings/storage', [StorageController::class, 'edit'])->name('storage.edit');
 

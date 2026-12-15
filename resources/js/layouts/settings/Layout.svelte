@@ -1,6 +1,6 @@
 <script lang="ts">
     import { msg, t } from '@/lib/i18n';
-    import { Link } from '@inertiajs/svelte';
+    import { Link, page } from '@inertiajs/svelte';
     import type { Snippet } from 'svelte';
     import Heading from '@/components/Heading.svelte';
     import { Button } from '@/components/ui/button';
@@ -97,6 +97,9 @@
                     </Button>
                 {/each}
             </nav>
+            <p class="mt-4 px-3 text-xs text-muted-foreground">
+                Honk {page.props.version}
+            </p>
         </aside>
 
         <Separator class="my-6 lg:hidden" />

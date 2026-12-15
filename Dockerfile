@@ -47,6 +47,7 @@ RUN composer dump-autoload --optimize --no-dev \
 
 FROM base AS runtime
 ARG UID=10010
+ARG APP_VERSION=dev
 RUN groupadd --gid ${UID} honk \
     && useradd --uid ${UID} --gid honk --no-create-home --shell /usr/sbin/nologin honk
 COPY --from=vendor /app /app
@@ -56,7 +57,8 @@ COPY docker/entrypoint.sh /usr/local/bin/honk-entrypoint
 RUN setcap -r /usr/local/bin/frankenphp \
     && mkdir -p database/data \
     && chown -R honk:honk storage bootstrap/cache database/data /config/caddy /data/caddy
-ENV APP_ENV=production \
+ENV APP_VERSION=${APP_VERSION} \
+    APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
     DB_CONNECTION=sqlite \

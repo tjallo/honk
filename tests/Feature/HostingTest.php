@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('pages carry security headers and a nonce based content security policy', function () {
     $guest = $this->get(route('welcome'));
@@ -31,6 +32,12 @@ test('the file store is allowed in the policy and Turnstile only on the pages th
         ->and($policy('register'))->toContain('https://challenges.cloudflare.com')
         ->and($policy('password.request'))->toContain('https://challenges.cloudflare.com')
         ->and($policy('privacy'))->not->toContain('cloudflare');
+});
+
+test('the running version is shared with every page', function () {
+    config()->set('honk.version', '1.0.0');
+
+    $this->get(route('login'))->assertInertia(fn (Assert $page) => $page->where('version', '1.0.0'));
 });
 
 test('the health check reports ok, and fails generically when jobs are stuck', function () {
