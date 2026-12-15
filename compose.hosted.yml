@@ -1,0 +1,50 @@
+# Overlay for a public, many-user instance: Postgres, separate mail/upload queues.
+#   docker compose -f compose.prod.yml -f compose.hosted.yml up -d
+# The owner's own server uses its own compose file and is not affected by this one.
+x-pg: &pg
+    DB_CONNECTION: pgsql
+    DB_HOST: postgres
+    DB_PORT: '5432'
+    DB_DATABASE: honk
+    DB_USERNAME: honk
+    DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    QUEUE_MAIL: mail
+    QUEUE_UPLOADS: uploads
+
+services:
+    app:
+        environment: *pg
+        depends_on:
+            postgres:
+                condition: service_healthy
+    scheduler:
+        environment: *pg
+    worker:
+        environment: *pg
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --queue=mail,
+                default,
+                uploads,
+                --tries=3,
+                --max-time=3600,
+            ]
+
+    postgres:
+        image: postgres:17
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: honk
+            POSTGRES_USER: honk
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+        volumes: [pgdata:/var/lib/postgresql/data]
+        healthcheck:
+            test: [CMD-SHELL, pg_isready -U honk -d honk]
+            interval: 5s
+            retries: 10
+
+volumes:
+    pgdata:

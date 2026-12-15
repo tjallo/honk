@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0]
+
+### Added
+
+- Vehicles (cars and motorcycles), fuel entries with consumption, odometer readings, maintenance records and service intervals.
+- Costs and recurring costs, with categories and per-kilometre statistics.
+- Documents with expiry reminders; photos, PDFs, audio and video attached to vehicles and records, uploaded straight to S3-compatible storage, with image optimisation and thumbnails.
+- Reminders by email and in the app.
+- English and Dutch.
+- Open registration (off by default) with email verification, optional two-factor authentication, abuse protection and a Turnstile option.
+- Per-user limits for vehicles, documents, file sizes and storage.
+- Admin area: users, suspension, quotas, audit log and instance overview.
+- Data export, full account deletion, privacy and terms pages (drafts for the operator to review).
+- Self-hosting with Docker Compose, optional Postgres, `/health` endpoint and backup script.

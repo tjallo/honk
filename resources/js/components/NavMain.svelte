@@ -1,0 +1,48 @@
+<script lang="ts">
+    import { t } from '@/lib/i18n';
+    import { Link } from '@inertiajs/svelte';
+    import {
+        SidebarGroup,
+        SidebarMenu,
+        SidebarMenuButton,
+        SidebarMenuItem,
+    } from '@/components/ui/sidebar';
+    import { currentUrlState } from '@/lib/currentUrl.svelte';
+    import { toUrl } from '@/lib/utils';
+    import type { NavItem } from '@/types';
+
+    let {
+        items = [],
+    }: {
+        items: NavItem[];
+    } = $props();
+
+    const url = currentUrlState();
+</script>
+
+<SidebarGroup class="px-2 py-0">
+    <SidebarMenu>
+        {#each items as item (item.title)}
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    asChild
+                    isActive={url.isCurrentUrl(item.href, url.currentUrl)}
+                    tooltip={t(item.title)}
+                >
+                    {#snippet children(props)}
+                        <Link
+                            {...props}
+                            href={toUrl(item.href)}
+                            class={props.class}
+                        >
+                            {#if item.icon}
+                                <item.icon class="size-4 shrink-0" />
+                            {/if}
+                            <span>{t(item.title)}</span>
+                        </Link>
+                    {/snippet}
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        {/each}
+    </SidebarMenu>
+</SidebarGroup>

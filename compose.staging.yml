@@ -1,0 +1,8 @@
+# Overlay for a throwaway staging instance that tests migrations and registration before production.
+#   docker compose -p honk-staging -f compose.prod.yml -f compose.hosted.yml -f compose.staging.yml up -d
+services:
+    app:
+        environment:
+            REGISTRATION_ENABLED: 'true'
+            APP_ENV: staging
+        ports: ['${HONK_PORT:-127.0.0.1:8091}:8080']

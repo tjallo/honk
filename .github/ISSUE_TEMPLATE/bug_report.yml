@@ -1,0 +1,20 @@
+name: Bug report
+description: Something does not work as expected
+body:
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened, and what did you expect?
+      validations:
+          required: true
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+    - type: input
+      id: version
+      attributes:
+          label: Version or commit, and hosted or self-hosted
+    - type: markdown
+      attributes:
+          value: Do not post personal data or secrets. Security problems go to the private channel in SECURITY.md.

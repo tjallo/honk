@@ -1,0 +1,79 @@
+# Self-hosting stack: Honk, a worker, a scheduler and a Garage object store for files.
+# Put your own reverse proxy (with TLS) in front of 127.0.0.1:8080 and, for the files, 127.0.0.1:3900.
+# See docs/self-hosting.md. Add "--profile postgres" to use Postgres instead of SQLite.
+name: honk
+x-honk: &honk
+    image: ${HONK_IMAGE:-honk:local}
+    env_file: .env.selfhost
+    environment:
+        QUEUE_CONNECTION: database
+    volumes:
+        - database:/app/database/data
+        - storage:/app/storage
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+services:
+    app:
+        <<: *honk
+        build:
+            context: .
+            target: runtime
+        # Migrations run on every start, so upgrading is: pull, up -d.
+        command:
+            [
+                sh,
+                -c,
+                'php artisan migrate --force && exec frankenphp run --config /etc/frankenphp/Caddyfile',
+            ]
+        ports: ['127.0.0.1:${HONK_PORT:-8080}:8080']
+        depends_on:
+            garage:
+                condition: service_started
+
+    scheduler:
+        <<: *honk
+        command: [php, artisan, schedule:work]
+        healthcheck:
+            disable: true
+        depends_on:
+            app:
+                condition: service_healthy
+
+    worker:
+        <<: *honk
+        command: [php, artisan, queue:work, --tries=3, --max-time=3600]
+        healthcheck:
+            disable: true
+        depends_on:
+            app:
+                condition: service_healthy
+
+    garage:
+        image: dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013
+        restart: unless-stopped
+        environment:
+            GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?Run sh docker/selfhost/setup.sh first}
+        ports: ['127.0.0.1:${GARAGE_PORT:-3900}:3900']
+        volumes:
+            - ./docker/selfhost/garage.toml:/etc/garage.toml:ro
+            - garage-meta:/var/lib/garage/meta
+            - garage-data:/var/lib/garage/data
+
+    postgres:
+        profiles: [postgres]
+        image: postgres:17
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: honk
+            POSTGRES_USER: honk
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+        volumes: [pgdata:/var/lib/postgresql/data]
+
+volumes:
+    database:
+    storage:
+    garage-meta:
+    garage-data:
+    pgdata:

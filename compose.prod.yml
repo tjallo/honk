@@ -1,0 +1,43 @@
+# Production stack. The app listens on loopback; Caddy on the host terminates TLS.
+name: honk-prod
+x-honk: &honk
+    image: ${HONK_IMAGE:-honk:local}
+    env_file: ${HONK_ENV_FILE:-.env.production}
+    # The image defaults to sync; this stack has a worker.
+    environment:
+        QUEUE_CONNECTION: database
+    volumes:
+        - database:/app/database/data
+        - storage:/app/storage
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+
+services:
+    app:
+        <<: *honk
+        build:
+            context: .
+            target: runtime
+        ports: ['${HONK_PORT:-127.0.0.1:8090}:8080']
+
+    scheduler:
+        <<: *honk
+        command: [php, artisan, schedule:work]
+        healthcheck:
+            disable: true
+        depends_on:
+            app:
+                condition: service_healthy
+
+    worker:
+        <<: *honk
+        command: [php, artisan, queue:work, --tries=3]
+        healthcheck:
+            disable: true
+        depends_on:
+            app:
+                condition: service_healthy
+
+volumes:
+    database:
+    storage:

@@ -1,0 +1,55 @@
+services:
+    laravel.test:
+        build:
+            context: './docker/sail'
+            dockerfile: Dockerfile
+            args:
+                WWWGROUP: '${WWWGROUP}'
+        image: 'sail-8.6/app'
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        ports:
+            - '${APP_PORT:-80}:80'
+            - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+            XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
+            XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
+            IGNITION_LOCAL_SITES_PATH: '${PWD}'
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+        depends_on:
+            - garage
+    worker:
+        image: 'sail-8.6/app'
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+        # listen, not work: it picks up code changes without a restart.
+        command: [php, artisan, queue:listen, --tries=3]
+        depends_on:
+            - laravel.test
+            - garage
+    garage:
+        image: 'dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013'
+        ports:
+            - '${FORWARD_GARAGE_PORT:-3900}:3900'
+        volumes:
+            - './docker/garage/garage.toml:/etc/garage.toml:ro'
+            - 'garage-meta:/var/lib/garage/meta'
+            - 'garage-data:/var/lib/garage/data'
+        networks:
+            - sail
+networks:
+    sail:
+        driver: bridge
+volumes:
+    garage-meta:
+    garage-data:
