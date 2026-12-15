@@ -19,7 +19,7 @@ test('pages carry security headers and a nonce based content security policy', f
     expect($this->get(route('login'))->headers->has('Content-Security-Policy'))->toBeTrue();
 });
 
-test('the file store is allowed in the policy and Turnstile only on the pages that use it', function () {
+test('the file store is allowed in the policy and Turnstile on every page when it is configured', function () {
     config()->set('filesystems.disks.s3_public.endpoint', 'https://files.example.test');
     config()->set('honk.registration', true);
     $policy = fn (string $route): string => (string) $this->get(route($route))->headers->get('Content-Security-Policy-Report-Only');
@@ -31,7 +31,9 @@ test('the file store is allowed in the policy and Turnstile only on the pages th
     expect($policy('login'))->toContain('https://challenges.cloudflare.com')
         ->and($policy('register'))->toContain('https://challenges.cloudflare.com')
         ->and($policy('password.request'))->toContain('https://challenges.cloudflare.com')
-        ->and($policy('privacy'))->not->toContain('cloudflare');
+        // Navigating in the app from a page without the widget to one with it must not hit a stricter policy.
+        ->and($policy('welcome'))->toContain('https://challenges.cloudflare.com')
+        ->and($policy('privacy'))->toContain('https://challenges.cloudflare.com');
 });
 
 test('the repository link is shared and can be switched off', function () {

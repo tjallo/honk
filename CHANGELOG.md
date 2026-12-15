@@ -4,6 +4,19 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-15
+
+### Added
+
+- A language switcher (English / Nederlands) in the footer of every public page, remembered in a cookie, so it also works before you log in and overrides the browser language.
+- A "Language" choice in the user menu when you are logged in (saved on your account, as the setting on the Region page).
+
+### Fixed
+
+- The Turnstile widget did not load when you went from the home page to the login or register page without reloading: the browser kept the stricter policy of the first page. The Cloudflare origin is now allowed on every page when Turnstile is on.
+- The Turnstile widget loads once and is centred in the form.
+- The "Report a problem" and "Source code" links under the settings menu look like links and are set apart from the version.
+
 ## [1.2.0] - 2026-12-15
 
 ### Added

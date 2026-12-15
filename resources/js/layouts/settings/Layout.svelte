@@ -1,5 +1,8 @@
 <script lang="ts">
     import { msg, t } from '@/lib/i18n';
+    import Bug from '@lucide/svelte/icons/bug';
+    import Code from '@lucide/svelte/icons/code';
+    import ExternalLink from '@lucide/svelte/icons/external-link';
     import { Link, page } from '@inertiajs/svelte';
     import type { Snippet } from 'svelte';
     import Heading from '@/components/Heading.svelte';
@@ -106,15 +109,34 @@
                     </Button>
                 {/each}
             </nav>
-            <p class="mt-4 px-3 text-xs text-muted-foreground">
-                Honk {page.props.version}
-            </p>
             {#if page.props.repositoryUrl}
-                <div class="mt-1 flex flex-col px-3 text-xs text-muted-foreground">
-                    <a href="{page.props.repositoryUrl}/issues/new/choose" class="py-1 hover:underline" target="_blank" rel="noopener noreferrer">{t('Report a problem')}</a>
-                    <a href={page.props.repositoryUrl} class="py-1 hover:underline" target="_blank" rel="noopener noreferrer">{t('Source code')}</a>
+                <Separator class="my-4" />
+                <div class="flex flex-col gap-1 text-sm">
+                    <a
+                        href="{page.props.repositoryUrl}/issues/new/choose"
+                        class="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <Bug class="size-4" />
+                        {t('Report a problem')}
+                        <ExternalLink class="ml-auto size-3" />
+                    </a>
+                    <a
+                        href={page.props.repositoryUrl}
+                        class="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <Code class="size-4" />
+                        {t('Source code')}
+                        <ExternalLink class="ml-auto size-3" />
+                    </a>
                 </div>
             {/if}
+            <p class="mt-4 px-3 text-xs text-muted-foreground/70">
+                Honk {page.props.version}
+            </p>
         </aside>
 
         <Separator class="my-6 lg:hidden" />

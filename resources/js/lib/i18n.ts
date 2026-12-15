@@ -1,4 +1,5 @@
-import { page } from '@inertiajs/svelte';
+import { page, router } from '@inertiajs/svelte';
+import { update as updateLanguage } from '@/routes/language';
 
 type Params = Record<string, string | number>;
 
@@ -42,4 +43,18 @@ export function tc(key: string, count: number, params: Params = {}): string {
 /** Marks text that is translated later with t(), e.g. in a `<script module>`. */
 export function msg(key: string): string {
     return key;
+}
+
+export const languages = [
+    { value: 'en', label: 'English' },
+    { value: 'nl', label: 'Nederlands' },
+] as const;
+
+/** Signed in: saved on the account. Always: remembered in a cookie for the pages before login. */
+export function setLanguage(value: string): void {
+    router.post(
+        updateLanguage().url,
+        { locale: value },
+        { preserveScroll: true },
+    );
 }

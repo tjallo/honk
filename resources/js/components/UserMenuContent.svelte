@@ -1,6 +1,7 @@
 <script lang="ts">
-    import { t } from '@/lib/i18n';
+    import { languages, locale, setLanguage, t } from '@/lib/i18n';
     import { Link, router } from '@inertiajs/svelte';
+    import Check from '@lucide/svelte/icons/check';
     import LogOut from '@lucide/svelte/icons/log-out';
     import Settings from '@lucide/svelte/icons/settings';
     import {
@@ -49,6 +50,29 @@
             </Link>
         {/snippet}
     </DropdownMenuItem>
+</DropdownMenuGroup>
+<DropdownMenuSeparator />
+<DropdownMenuLabel class="px-2 py-1 text-xs text-muted-foreground">{t('Language')}</DropdownMenuLabel>
+<DropdownMenuGroup>
+    {#each languages as language (language.value)}
+        <DropdownMenuItem asChild>
+            {#snippet children(props)}
+                <button
+                    type="button"
+                    class={props.class}
+                    onclick={() => {
+                        props.onClick?.();
+                        setLanguage(language.value);
+                    }}
+                >
+                    <Check
+                        class="mr-2 size-4 {locale() === language.value ? '' : 'invisible'}"
+                    />
+                    {language.label}
+                </button>
+            {/snippet}
+        </DropdownMenuItem>
+    {/each}
 </DropdownMenuGroup>
 <DropdownMenuSeparator />
 <DropdownMenuItem asChild>
