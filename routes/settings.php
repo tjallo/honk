@@ -28,7 +28,7 @@ Route::middleware(['auth', 'verified', EnsureTwoFactorEnabled::class])->group(fu
     Route::patch('settings/region', [RegionController::class, 'update'])->name('region.update');
     Route::patch('settings/locale', [LocaleController::class, 'update'])->name('locale.update');
 
-    Route::get('settings/export', [ExportController::class, 'edit'])->name('export.edit');
+    Route::get('settings/export', [ExportController::class, 'edit'])->middleware(RequirePassword::class)->name('export.edit');
     Route::get('settings/export/download', [ExportController::class, 'download'])
         ->middleware(RequirePassword::class)->name('export.download');
 

@@ -50,6 +50,19 @@ test('deleting an account leaves no row behind and queues the files', function (
     Queue::assertPushed(DeleteStoredObjects::class);
 });
 
+test('confirming the password for the download sends the browser there instead of handing the file to the form', function () {
+    $alice = User::factory()->withTwoFactor()->create();
+
+    $this->actingAs($alice)->get(route('export.download'))->assertRedirect(route('password.confirm'));
+
+    $this->withHeader('X-Inertia', 'true')->post(route('password.confirm.store'), ['password' => 'password'])
+        ->assertStatus(409)
+        ->assertHeader('X-Inertia-Location', route('export.download'));
+
+    // Anything else is still an ordinary redirect.
+    $this->post(route('password.confirm.store'), ['password' => 'password'])->assertRedirect();
+});
+
 test('the export holds the user\'s data, none of anyone else\'s and no secrets', function () {
     $alice = User::factory()->withTwoFactor()->create(['name' => 'Alice']);
     $bob = User::factory()->create();
@@ -77,7 +90,8 @@ test('the export needs a confirmed password and a login, and can be downloaded o
     $alice = User::factory()->withTwoFactor()->create();
     $this->get(route('export.download'))->assertRedirect(route('login'));
     $this->actingAs($alice)->get(route('export.download'))->assertRedirect(route('password.confirm'));
-    $this->actingAs($alice)->get(route('export.edit'))->assertOk();
+    $this->actingAs($alice)->get(route('export.edit'))->assertRedirect(route('password.confirm'));
+    $this->withSession(['auth.password_confirmed_at' => time()])->get(route('export.edit'))->assertOk();
 
     $this->withSession(['auth.password_confirmed_at' => time()]);
     $this->get(route('export.download'))->assertOk();

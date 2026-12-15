@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
+### Fixed
+
+- Downloading your data after confirming your password ended in "All Inertia requests must receive a valid Inertia response" and showed the JSON on screen. The Export page now asks for your password before it opens, so the download button is an ordinary link, and when the confirmation has expired by the time you click, the browser is sent to the download instead of the form.
+
 ## [1.2.1] - 2026-12-15
 
 ### Added
