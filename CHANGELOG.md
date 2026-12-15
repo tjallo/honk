@@ -22,4 +22,4 @@ First release.
 - Admin area: users, suspension, quotas, audit log and instance overview.
 - Data export (once a day), full account deletion, privacy and terms pages (drafts for the operator to review).
 - The running version is shown under the settings menu.
-- Self-hosting with Docker Compose, SQLite or Postgres, a `/health` endpoint and a backup script.
+- Self-hosting with Docker Compose, SQLite or Postgres (the container only prepares the SQLite file when SQLite is in use), a `/health` endpoint and a backup script.
