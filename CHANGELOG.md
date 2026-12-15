@@ -4,6 +4,18 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Added
+
+- "Source code" and "Report a problem" links in the footer of the public pages and under the settings menu, and a pointer to the issue tracker on the privacy and terms pages (personal data still goes by email). The link target is `HONK_REPOSITORY_URL`; leave it empty to hide the links.
+- Bug report and feature request issue forms ask for the version and browser; the issue chooser points security problems to GitHub's private reporting.
+
+### Changed
+
+- Honk is no longer marked as pre-release. From here on `1.x` has no breaking changes (see CONTRIBUTING.md).
+- Dependabot groups minor and patch updates, runs on Mondays, uses conventional commit prefixes, and security updates are on. Updates arrive as pull requests into `main` that must pass the checks and be approved.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

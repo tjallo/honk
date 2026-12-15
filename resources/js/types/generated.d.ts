@@ -25,6 +25,7 @@ readonly uploadsEnabled: boolean,
 readonly unreadNotifications: number,
 readonly locale: string,
 readonly version: string,
+readonly repositoryUrl: string,
 };
 export type StorageKindData = {
 readonly kind: App.Modules.Vehicles.Enums.AttachmentKind,

@@ -54,6 +54,7 @@ final class HandleInertiaRequests extends Middleware
             unreadNotifications: $user instanceof User ? $user->unreadNotifications()->count() : 0,
             locale: app()->getLocale(),
             version: config()->string('honk.version'),
+            repositoryUrl: rtrim(config()->string('honk.repository_url'), '/'),
         );
 
         return [

@@ -34,6 +34,14 @@ test('the file store is allowed in the policy and Turnstile only on the pages th
         ->and($policy('privacy'))->not->toContain('cloudflare');
 });
 
+test('the repository link is shared and can be switched off', function () {
+    config()->set('honk.repository_url', 'https://example.test/me/honk/');
+    $this->get(route('login'))->assertInertia(fn (Assert $page) => $page->where('repositoryUrl', 'https://example.test/me/honk'));
+
+    config()->set('honk.repository_url', '');
+    $this->get(route('login'))->assertInertia(fn (Assert $page) => $page->where('repositoryUrl', ''));
+});
+
 test('the running version is shared with every page', function () {
     config()->set('honk.version', '1.0.0');
 

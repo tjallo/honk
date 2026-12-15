@@ -13,6 +13,7 @@ return [
                 'body' => [
                     ':operator runs this Honk service and is responsible for your data. Questions, requests and complaints: :email.',
                     ':address',
+                    'Bugs, questions and ideas that do not involve personal data: open an issue at :repository/issues. Do not post personal data in a public issue; use the email address above for that.',
                 ],
             ],
             [
@@ -112,6 +113,7 @@ return [
                 'heading' => 'Contact',
                 'body' => [
                     'Questions about these terms: :email.',
+                    'Bugs, questions and ideas: open an issue at :repository/issues.',
                 ],
             ],
         ],

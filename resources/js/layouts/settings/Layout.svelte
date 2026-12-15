@@ -109,6 +109,12 @@
             <p class="mt-4 px-3 text-xs text-muted-foreground">
                 Honk {page.props.version}
             </p>
+            {#if page.props.repositoryUrl}
+                <div class="mt-1 flex flex-col px-3 text-xs text-muted-foreground">
+                    <a href="{page.props.repositoryUrl}/issues/new/choose" class="py-1 hover:underline" target="_blank" rel="noopener noreferrer">{t('Report a problem')}</a>
+                    <a href={page.props.repositoryUrl} class="py-1 hover:underline" target="_blank" rel="noopener noreferrer">{t('Source code')}</a>
+                </div>
+            {/if}
         </aside>
 
         <Separator class="my-6 lg:hidden" />

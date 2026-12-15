@@ -18,5 +18,6 @@ final class SharedData extends Data
         public readonly int $unreadNotifications,
         public readonly string $locale,
         public readonly string $version,
+        public readonly string $repositoryUrl,
     ) {}
 }

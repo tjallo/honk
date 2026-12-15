@@ -16,6 +16,7 @@ Settings are environment variables; `.env.example` (development) and `.env.selfh
 | `LIMIT_REQUESTS_PER_MINUTE` | 240 | Requests per user (or IP) per minute. |
 | `QUEUE_MAIL`, `QUEUE_UPLOADS` | `default` | Queue names; hosted instances use `mail` and `uploads`. |
 | `CSP_MODE` | `report-only` | Set `enforce` to enforce the content security policy. |
+| `HONK_REPOSITORY_URL` | `https://github.com/tjallo/honk` | Link target for "Report a problem" and "Source code" in the footer, settings and legal pages. Empty hides them. |
 | `OPERATOR_NAME`, `OPERATOR_EMAIL`, `OPERATOR_ADDRESS` | empty | Shown on the legal pages; the email is also the Reply-To. |
 | `DB_JOURNAL_MODE`, `DB_SYNCHRONOUS` | unset | SQLite tuning (`WAL`, `NORMAL`) for busy instances. |
 | `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_PUBLIC_ENDPOINT`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | | The file store: internal address, address browsers use, credentials. |

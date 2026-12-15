@@ -92,8 +92,17 @@ test('the export needs a confirmed password and a login, and can be downloaded o
     $this->get(route('export.download'))->assertOk();
 });
 
+test('the legal pages point to the issue tracker, unless it is switched off', function () {
+    config()->set('honk.repository_url', 'https://example.test/me/honk');
+    $this->get(route('terms'))->assertInertia(fn ($page) => $page->where('sections.6.body.1', 'Bugs, questions and ideas: open an issue at https://example.test/me/honk/issues.'));
+
+    config()->set('honk.repository_url', '');
+    $this->get(route('terms'))->assertInertia(fn ($page) => $page->has('sections.6.body', 1));
+});
+
 test('the legal pages are public and show the operator', function () {
     config()->set('honk.operator', ['name' => 'Acme Garage', 'email' => 'help@acme.test', 'address' => null]);
+    config()->set('honk.repository_url', '');
 
     $this->get(route('privacy'))->assertOk()->assertInertia(fn ($page) => $page->component('legal/show')
         ->where('title', 'Privacy policy')->where('sections.0.body.0', 'Acme Garage runs this Honk service and is responsible for your data. Questions, requests and complaints: help@acme.test.')

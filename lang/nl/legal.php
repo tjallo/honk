@@ -13,6 +13,7 @@ return [
                 'body' => [
                     ':operator beheert deze Honk-dienst en is verantwoordelijk voor jouw gegevens. Vragen, verzoeken en klachten: :email.',
                     ':address',
+                    'Bugs, vragen en ideeën zonder persoonsgegevens: maak een issue aan op :repository/issues. Plaats geen persoonsgegevens in een openbaar issue; gebruik daarvoor het e-mailadres hierboven.',
                 ],
             ],
             [
@@ -112,6 +113,7 @@ return [
                 'heading' => 'Contact',
                 'body' => [
                     'Vragen over deze voorwaarden: :email.',
+                    'Bugs, vragen en ideeën: maak een issue aan op :repository/issues.',
                 ],
             ],
         ],

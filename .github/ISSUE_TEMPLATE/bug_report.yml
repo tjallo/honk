@@ -1,6 +1,11 @@
 name: Bug report
 description: Something does not work as expected
+labels: [bug]
 body:
+    - type: markdown
+      attributes:
+          value: |
+              Do not post personal data (licence plates, addresses, screenshots with names) or secrets in a public issue. Security problems go to the private channel in SECURITY.md.
     - type: textarea
       id: what
       attributes:
@@ -11,10 +16,14 @@ body:
       id: steps
       attributes:
           label: Steps to reproduce
+          placeholder: "1. Open ...\n2. Click ...\n3. See ..."
     - type: input
       id: version
       attributes:
-          label: Version or commit, and hosted or self-hosted
-    - type: markdown
+          label: Honk version
+          description: Shown under the settings menu (for example 1.2.0). Say if it is the hosted service or your own server.
+    - type: input
+      id: browser
       attributes:
-          value: Do not post personal data or secrets. Security problems go to the private channel in SECURITY.md.
+          label: Browser and device
+          placeholder: Firefox 140 on Android 15

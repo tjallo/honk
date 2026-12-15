@@ -17,6 +17,9 @@ return [
     // Set by the image build to the release tag, or main-<commit> for other builds.
     'version' => (string) env('APP_VERSION', 'dev'),
 
+    // Where bugs and feature requests go (shown in the footer and settings); empty hides every link.
+    'repository_url' => (string) env('HONK_REPOSITORY_URL', 'https://github.com/tjallo/honk'),
+
     'registration' => (bool) env('REGISTRATION_ENABLED', false),
 
     'require_two_factor' => (bool) env('REQUIRE_TWO_FACTOR', true),
