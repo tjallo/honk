@@ -2,6 +2,8 @@
 
 A tracker for your cars and motorcycles: fuel use, maintenance, costs, documents and reminders, in one place.
 
+> **Pre-release.** Honk runs in production for its author, but it is new as an open-source project. The self-hosting stack, the admin area and Postgres support are only lightly tested, and the privacy and terms pages are drafts. Expect rough edges and read the [changelog](CHANGELOG.md) before upgrading.
+
 ## Features
 
 - Fuel entries with consumption and cost per kilometre; odometer history
