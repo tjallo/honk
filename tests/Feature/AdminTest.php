@@ -6,8 +6,10 @@ use App\Enums\AuditAction;
 use App\Enums\UserRole;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Notifications\AccountDeleted;
 use App\Notifications\VerifyEmailQueued;
 use Carbon\CarbonImmutable;
+use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -173,20 +175,31 @@ test('roles can be changed but the last admin and yourself stay', function () {
     expect(AuditLog::query()->pluck('action')->all())->toBe([AuditAction::UserPromoted, AuditAction::UserDemoted]);
 });
 
-test('deleting a user needs their email and removes everything', function () {
+test('deleting a user needs their email and a reason, removes everything and mails them', function () {
     Queue::fake();
+    Notification::fake();
+    $this->member->forceFill(['locale' => 'nl'])->save();
     pending($this->member, 300);
     $this->actingAs($this->admin);
 
-    $this->delete(route('admin.users.destroy', $this->member), ['email' => 'wrong@example.com'])->assertSessionHasErrors('email');
+    $this->delete(route('admin.users.destroy', $this->member), ['email' => 'wrong@example.com', 'reason' => 'Spam'])->assertSessionHasErrors('email');
+    $this->delete(route('admin.users.destroy', $this->member), ['email' => 'member@example.com'])->assertSessionHasErrors('reason');
+    Notification::assertNothingSent();
     expect(User::query()->whereKey($this->member->id)->exists())->toBeTrue();
 
-    $this->delete(route('admin.users.destroy', $this->member), ['email' => 'member@example.com'])->assertRedirect(route('admin.users.index'));
+    $this->delete(route('admin.users.destroy', $this->member), ['email' => 'member@example.com', 'reason' => 'Spam'])->assertRedirect(route('admin.users.index'));
 
     expect(User::query()->whereKey($this->member->id)->exists())->toBeFalse()
         ->and(DB::table('vehicles')->where('user_id', $this->member->id)->count())->toBe(0)
         ->and(DB::table('attachments')->where('user_id', $this->member->id)->count())->toBe(0)
-        ->and(AuditLog::query()->sole())->action->toBe(AuditAction::UserDeleted)->subject_label->toBe('member@example.com');
+        ->and(AuditLog::query()->sole())->action->toBe(AuditAction::UserDeleted)->subject_label->toBe('member@example.com')->meta->toBe(['reason' => 'Spam']);
+
+    Notification::assertSentOnDemand(AccountDeleted::class, function (AccountDeleted $mail, array $channels, AnonymousNotifiable $to) {
+        app()->setLocale((string) $mail->locale);
+        $message = $mail->toMail($to);
+
+        return $to->routes['mail'] === 'member@example.com' && $message->subject === 'Je account is verwijderd' && in_array('Reden: Spam', $message->introLines, true);
+    });
 });
 
 test('the activity page lists the log and filters by action', function () {

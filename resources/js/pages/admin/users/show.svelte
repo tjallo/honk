@@ -220,6 +220,12 @@
                     <Input id="email" name="email" type="email" required autocomplete="off" placeholder={user.email} />
                     <InputError message={errors.email} />
                 </div>
+                <div class="grid gap-2">
+                    <Label for="reason">{t('Reason')}</Label>
+                    <Textarea id="reason" name="reason" maxlength={500} required />
+                    <p class="text-sm text-muted-foreground">{t('The user receives this reason by email.')}</p>
+                    <InputError message={errors.reason} />
+                </div>
                 <div class="flex justify-end gap-2">
                     <Button variant="secondary" onclick={() => (dialog = null)}>{t('Cancel')}</Button>
                     <Button type="submit" variant="destructive" disabled={processing}>{t('Delete user')}</Button>

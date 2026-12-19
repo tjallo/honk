@@ -24,11 +24,13 @@ use App\Modules\Ledger\Models\Expense;
 use App\Modules\Vehicles\Enums\AttachmentKind;
 use App\Modules\Vehicles\Enums\AttachmentStatus;
 use App\Modules\Vehicles\Models\Attachment;
+use App\Notifications\AccountDeleted;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -174,9 +176,12 @@ final class UserController extends Controller
             return $this->refuse(__('Admins cannot be deleted. Remove the admin role first.'));
         }
 
+        $reason = $request->string('reason')->toString();
+
         // Before the user is gone, so that the log keeps who it was.
-        AuditLog::record($admin, AuditAction::UserDeleted, $user);
+        AuditLog::record($admin, AuditAction::UserDeleted, $user, ['reason' => $reason]);
         $deleteAccount->handle($user);
+        Notification::route('mail', $user->email)->notify((new AccountDeleted($reason))->locale($user->locale));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('User deleted.')]);
 
