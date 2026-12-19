@@ -7,6 +7,7 @@ namespace App\Enums;
 enum AuditAction: string
 {
     case UserInvited = 'user.invited';
+    case InvitationRevoked = 'user.invitation_revoked';
     case UserSuspended = 'user.suspended';
     case UserUnsuspended = 'user.unsuspended';
     case UserDeleted = 'user.deleted';
@@ -19,6 +20,7 @@ enum AuditAction: string
     {
         return match ($this) {
             self::UserInvited => __('Invited'),
+            self::InvitationRevoked => __('Invitation revoked'),
             self::UserSuspended => __('Suspended'),
             self::UserUnsuspended => __('Unsuspended'),
             self::UserDeleted => __('Deleted'),

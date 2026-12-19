@@ -121,7 +121,7 @@ readonly created_at: string,
 }
 }
 namespace Enums {
-export type AuditAction = 'user.invited' | 'user.suspended' | 'user.unsuspended' | 'user.deleted' | 'user.promoted' | 'user.demoted' | 'user.quota_changed' | 'user.verification_resent';
+export type AuditAction = 'user.invited' | 'user.invitation_revoked' | 'user.suspended' | 'user.unsuspended' | 'user.deleted' | 'user.promoted' | 'user.demoted' | 'user.quota_changed' | 'user.verification_resent';
 export type UserRole = 'user' | 'admin';
 }
 namespace Modules {

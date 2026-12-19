@@ -12,6 +12,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Search engine and link preview support: descriptions and preview tags on the public pages, a sitemap, and `noindex` on everything else.
 - Admins can invite a user by email, also while registration is closed. The link is valid for 7 days.
 - Deleting a user in the admin area now requires a reason. It is kept in the activity log and emailed to the user.
+- A pending invitation can be revoked, which sends no email.
 
 ## [1.3.1] - 2026-12-16
 

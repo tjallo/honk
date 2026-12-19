@@ -126,6 +126,7 @@ function isolationCases(array $a, array $b): array
         'attachments.destroy' => ['delete', route('attachments.destroy', $a['attachment']), []],
         'admin.users.show' => ['get', route('admin.users.show', $a['user']), []],
         'admin.users.destroy' => ['delete', route('admin.users.destroy', $a['user']), ['email' => $a['user']->email]],
+        'admin.users.invitation.destroy' => ['delete', route('admin.users.invitation.destroy', $a['user']), []],
         'admin.users.suspend' => ['post', route('admin.users.suspend', $a['user']), ['reason' => 'x']],
         'admin.users.unsuspend' => ['delete', route('admin.users.unsuspend', $a['user']), []],
         'admin.users.quota' => ['patch', route('admin.users.quota', $a['user']), ['megabytes' => 1]],
