@@ -12,4 +12,9 @@ fi
 
 php artisan optimize
 
+# Next to the web server only. If it is down, pages are rendered in the browser as before.
+if [ "$1" = "frankenphp" ] && [ "${INERTIA_SSR_ENABLED:-true}" = "true" ] && [ -f bootstrap/ssr/app.js ]; then
+    (while true; do node bootstrap/ssr/app.js || true; sleep 5; done) &
+fi
+
 exec "$@"

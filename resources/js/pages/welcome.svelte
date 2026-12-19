@@ -41,7 +41,7 @@
     ];
 </script>
 
-<AppHead title={t('Track your car and motorcycle')} />
+<AppHead title={t('Fuel and maintenance tracker for cars and motorcycles')} />
 
 <div class="mx-auto flex min-h-svh w-full max-w-4xl flex-col gap-12 px-6 py-10">
     <header class="flex items-center justify-between gap-4">
