@@ -16,7 +16,7 @@
     import { Input } from '@/components/ui/input';
     import { Label } from '@/components/ui/label';
     import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
-    import { formatMoney, formatDate } from '@/lib/format';
+    import { formatDate, formatMoney, formatNumber } from '@/lib/format';
     import { show } from '@/routes/vehicles';
     import { store } from '@/routes/vehicles/import';
 
