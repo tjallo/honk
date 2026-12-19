@@ -8,13 +8,14 @@
 </script>
 
 <script lang="ts">
-    import { page, router, setLayoutProps } from '@inertiajs/svelte';
+    import { Link, page, router, setLayoutProps } from '@inertiajs/svelte';
     import Archive from '@lucide/svelte/icons/archive';
     import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
     import Ellipsis from '@lucide/svelte/icons/ellipsis';
     import HandCoins from '@lucide/svelte/icons/hand-coins';
     import Pencil from '@lucide/svelte/icons/pencil';
     import Trash2 from '@lucide/svelte/icons/trash-2';
+    import Upload from '@lucide/svelte/icons/upload';
     import Undo2 from '@lucide/svelte/icons/undo-2';
     import { tick } from 'svelte';
     import AppHead from '@/components/AppHead.svelte';
@@ -54,6 +55,7 @@
     import { thumbnail } from '@/routes/attachments';
     import { destroy, show } from '@/routes/vehicles';
     import { destroy as restore, store as archive } from '@/routes/vehicles/archive';
+    import { create as importPage } from '@/routes/vehicles/import';
     import { destroy as undoSale } from '@/routes/vehicles/sale';
 
     let {
@@ -271,6 +273,14 @@
                                         ? t('Edit sale')
                                         : t('Mark as sold')}
                                 </button>
+                            {/snippet}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                            {#snippet children(props)}
+                                <Link {...props} href={importPage(vehicle.id)} class={props.class}>
+                                    <Upload class="mr-2 size-4" />
+                                    {t('Import fill-ups')}
+                                </Link>
                             {/snippet}
                         </DropdownMenuItem>
                         {#if vehicle.sold_date}

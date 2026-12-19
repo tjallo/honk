@@ -6,6 +6,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 
+- Import fill-ups from a CSV file, with a preview and editable column mapping.
+- Honk can be installed on a phone's home screen, with a shortcut to log a fill-up.
 - The landing, privacy and terms pages are rendered on the server. The image now contains Node and runs it next to the web server; set `INERTIA_SSR_ENABLED=false` to turn it off.
 - Search engine and link preview support: descriptions and preview tags on the public pages, a sitemap, and `noindex` on everything else.
 - Admins can invite a user by email, also while registration is closed. The link is valid for 7 days.

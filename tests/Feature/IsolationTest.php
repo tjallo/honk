@@ -11,6 +11,7 @@ use App\Modules\Vehicles\Models\FuelEntry;
 use App\Modules\Vehicles\Models\MaintenanceRecord;
 use App\Modules\Vehicles\Models\OdometerReading;
 use App\Modules\Vehicles\Models\ServiceInterval;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -91,6 +92,8 @@ function isolationCases(array $a, array $b): array
         'vehicles.sale.store' => ['post', route('vehicles.sale.store', $a['vehicle']), ['sold_date' => '2026-04-01', 'odometer_km' => 20000]],
         'vehicles.sale.update' => ['put', route('vehicles.sale.update', $a['vehicle']), ['sold_date' => '2026-04-01', 'odometer_km' => 20000]],
         'vehicles.sale.destroy' => ['delete', route('vehicles.sale.destroy', $a['vehicle']), []],
+        'vehicles.import.create' => ['get', route('vehicles.import.create', $a['vehicle']), []],
+        'vehicles.import.store' => ['post', route('vehicles.import.store', $a['vehicle']), ['file' => UploadedFile::fake()->createWithContent('x.csv', "date,odometer,litres,total\n2026-04-01,20000,10,20\n"), 'confirm' => '1']],
         'vehicles.fuel-drafts.store' => ['post', route('vehicles.fuel-drafts.store', $a['vehicle']), []],
         'vehicles.fuel-entries.store' => ['post', route('vehicles.fuel-entries.store', $a['vehicle']), $fillUp],
         'vehicles.maintenance-records.store' => ['post', route('vehicles.maintenance-records.store', $a['vehicle']), $service],

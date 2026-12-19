@@ -18,6 +18,7 @@ use App\Modules\Reminders\Http\Controllers\NotificationController;
 use App\Modules\Vehicles\Http\Controllers\AttachmentController;
 use App\Modules\Vehicles\Http\Controllers\FuelDraftController;
 use App\Modules\Vehicles\Http\Controllers\FuelEntryController;
+use App\Modules\Vehicles\Http\Controllers\FuelImportController;
 use App\Modules\Vehicles\Http\Controllers\MaintenanceRecordController;
 use App\Modules\Vehicles\Http\Controllers\OdometerReadingController;
 use App\Modules\Vehicles\Http\Controllers\ServiceIntervalController;
@@ -57,6 +58,8 @@ Route::middleware(['auth', 'verified', EnsureTwoFactorEnabled::class])->group(fu
     Route::delete('vehicles/{vehicle}/sale', [VehicleSaleController::class, 'destroy'])->name('vehicles.sale.destroy');
     Route::get('fill-up', [FuelEntryController::class, 'create'])->name('fill-up');
     Route::post('vehicles/{vehicle}/fuel-drafts', [FuelDraftController::class, 'store'])->name('vehicles.fuel-drafts.store');
+    Route::get('vehicles/{vehicle}/import', [FuelImportController::class, 'create'])->name('vehicles.import.create');
+    Route::post('vehicles/{vehicle}/import', [FuelImportController::class, 'store'])->middleware('throttle:30,1')->name('vehicles.import.store');
     Route::resource('vehicles.fuel-entries', FuelEntryController::class)
         ->shallow()
         ->only(['store', 'update', 'destroy']);
