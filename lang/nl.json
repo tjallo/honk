@@ -1,4 +1,9 @@
 {
+    "This invitation has already been accepted.": "Deze uitnodiging is al geaccepteerd.",
+    "Invitation revoked.": "Uitnodiging ingetrokken.",
+    "Invitation revoked": "Uitnodiging ingetrokken",
+    "Revoke invitation": "Uitnodiging intrekken",
+    "The invitation link stops working and the pending account is removed. They do not get an email.": "De uitnodigingslink werkt niet meer en het account dat klaarstond wordt verwijderd. Ze krijgen geen e-mail.",
     ":count in the last 30 days": ":count in de laatste 30 dagen",
     ":count users": ":count gebruikers",
     ":count verified": ":count geverifieerd",

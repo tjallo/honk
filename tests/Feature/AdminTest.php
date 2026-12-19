@@ -248,6 +248,20 @@ test('an invitation link creates the account once', function () {
     $this->post($link, $input)->assertForbidden();
 });
 
+test('an invitation can be revoked without any email, but an account in use cannot', function () {
+    Notification::fake();
+    $this->actingAs($this->admin)->post(route('admin.users.invite'), ['email' => 'new@example.com']);
+    $invited = User::query()->where('email', 'new@example.com')->sole();
+
+    $this->delete(route('admin.users.invitation.destroy', $this->member));
+    $this->delete(route('admin.users.invitation.destroy', $invited))->assertRedirect(route('admin.users.index'));
+
+    expect(User::query()->pluck('email')->all())->toEqualCanonicalizing(['boss@example.com', 'member@example.com'])
+        ->and(AuditLog::query()->latest('id')->first())->action->toBe(AuditAction::InvitationRevoked)->subject_label->toBe('new@example.com');
+    Notification::assertSentTimes(AccountInvitation::class, 1);
+    Notification::assertSentTimes(AccountDeleted::class, 0);
+});
+
 test('an invitation link expires', function () {
     $invited = User::factory()->unverified()->create();
     $invited->forceFill(['invited_at' => now()])->save();

@@ -18,6 +18,7 @@ Route::middleware(['auth', 'verified', EnsureAdmin::class, EnsureTwoFactorEnable
         Route::post('users/invite', [UserController::class, 'invite'])->middleware('throttle:30,1')->name('users.invite');
         Route::get('users/{user}', [UserController::class, 'show'])->name('users.show');
         Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+        Route::delete('users/{user}/invitation', [UserController::class, 'revokeInvitation'])->name('users.invitation.destroy');
         Route::post('users/{user}/suspend', [UserController::class, 'suspend'])->name('users.suspend');
         Route::delete('users/{user}/suspend', [UserController::class, 'unsuspend'])->name('users.unsuspend');
         Route::patch('users/{user}/quota', [UserController::class, 'quota'])->name('users.quota');

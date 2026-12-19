@@ -11,6 +11,7 @@
     import { Form, router } from '@inertiajs/svelte';
     import AppHead from '@/components/AppHead.svelte';
     import AdminNav from '@/components/admin/AdminNav.svelte';
+    import ConfirmDeleteDialog from '@/components/ConfirmDeleteDialog.svelte';
     import FormDialog from '@/components/FormDialog.svelte';
     import InputError from '@/components/InputError.svelte';
     import { Badge } from '@/components/ui/badge';
@@ -28,6 +29,7 @@
         unsuspend,
         verification,
     } from '@/routes/admin/users';
+    import { destroy as revokeInvitation } from '@/routes/admin/users/invitation';
 
     let {
         user,
@@ -41,7 +43,7 @@
         is_self,
     }: App.Data.Admin.AdminUserPageData = $props();
 
-    let dialog = $state<'suspend' | 'quota' | 'delete' | 'role' | null>(null);
+    let dialog = $state<'suspend' | 'quota' | 'delete' | 'role' | 'revoke' | null>(null);
 
     const day = (iso: string | null) => (iso ? formatDate(iso.slice(0, 10)) : '-');
     const kindLabels: Record<string, string> = {
@@ -126,7 +128,9 @@
                 {user.role === 'admin' ? t('Remove admin role') : t('Make admin')}
             </Button>
         {/if}
-        {#if !is_self && user.role !== 'admin'}
+        {#if user.invited}
+            <Button variant="destructive" onclick={() => (dialog = 'revoke')}>{t('Revoke invitation')}</Button>
+        {:else if !is_self && user.role !== 'admin'}
             <Button variant="destructive" onclick={() => (dialog = 'delete')}>{t('Delete user')}</Button>
         {/if}
     </div>
@@ -208,6 +212,14 @@
             {/snippet}
         </Form>
     </FormDialog>
+{:else if dialog === 'revoke'}
+    <ConfirmDeleteDialog
+        title={t('Revoke invitation')}
+        description={t('The invitation link stops working and the pending account is removed. They do not get an email.')}
+        confirmLabel={t('Revoke invitation')}
+        form={revokeInvitation.form(user.id)}
+        onClose={() => (dialog = null)}
+    />
 {:else if dialog === 'delete'}
     <FormDialog title={t('Delete :name', { name: user.name })} onClose={() => (dialog = null)}>
         <Form {...destroy.form(user.id)} class="space-y-4" options={{ preserveScroll: true }}>

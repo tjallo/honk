@@ -117,6 +117,21 @@ final class UserController extends Controller
         return $this->done(__('Invitation sent.'));
     }
 
+    /** Silent, unlike deleting: there was never an account in use to give a reason about. */
+    public function revokeInvitation(User $user, DeleteAccount $deleteAccount, #[CurrentUser] User $admin): RedirectResponse
+    {
+        if (! $user->isInvited()) {
+            return $this->refuse(__('This invitation has already been accepted.'));
+        }
+
+        AuditLog::record($admin, AuditAction::InvitationRevoked, $user);
+        $deleteAccount->handle($user);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Invitation revoked.')]);
+
+        return to_route('admin.users.index');
+    }
+
     public function suspend(SuspendRequest $request, User $user, #[CurrentUser] User $admin): RedirectResponse
     {
         if ($user->is($admin) || $user->isAdmin()) {
