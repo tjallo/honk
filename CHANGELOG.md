@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-19
+
 ### Fixed
 
 - The vehicle's menu no longer wraps and centres its entries, and the CSV import page has a proper upload area with drag and drop.
