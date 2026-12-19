@@ -237,6 +237,7 @@
                     <DropdownMenuContent
                         align={vehicle.cover_id === null ? 'start' : 'end'}
                         sideOffset={4}
+                        class="w-max whitespace-nowrap"
                     >
                         <DropdownMenuItem asChild>
                             {#snippet children(props)}

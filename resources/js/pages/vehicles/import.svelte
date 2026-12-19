@@ -8,14 +8,17 @@
 </script>
 
 <script lang="ts">
-    import { useForm } from '@inertiajs/svelte';
+    import { Link, useForm } from '@inertiajs/svelte';
+    import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+    import Check from '@lucide/svelte/icons/check';
+    import FileUp from '@lucide/svelte/icons/file-up';
     import AppHead from '@/components/AppHead.svelte';
     import InputError from '@/components/InputError.svelte';
-    import TextLink from '@/components/TextLink.svelte';
     import { Button } from '@/components/ui/button';
-    import { Input } from '@/components/ui/input';
+    import { Card, CardContent } from '@/components/ui/card';
     import { Label } from '@/components/ui/label';
     import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
+    import { Spinner } from '@/components/ui/spinner';
     import { formatDate, formatMoney, formatNumber } from '@/lib/format';
     import { show } from '@/routes/vehicles';
     import { store } from '@/routes/vehicles/import';
@@ -59,16 +62,40 @@
         });
     }
 
+    const hints = [
+        msg('A CSV file, for example an export from another app.'),
+        msg('Each row needs a date, odometer reading, litres and a price.'),
+        msg('Distances in kilometres, fuel in litres.'),
+        msg('You see a preview first. Nothing is saved until you confirm.'),
+    ];
+
+    let input = $state<HTMLInputElement>();
+    let dragging = $state(false);
+
     function choose(event: Event): void {
-        form.file = (event.currentTarget as HTMLInputElement).files?.[0] ?? null;
+        const target = event.currentTarget as HTMLInputElement;
+        take(target.files?.[0]);
+        // So that picking the same, corrected file again counts as a change.
+        target.value = '';
+    }
+
+    function drop(event: DragEvent): void {
+        event.preventDefault();
+        dragging = false;
+        take(event.dataTransfer?.files[0]);
+    }
+
+    function take(file: File | undefined): void {
+        if (!file) {
+            return;
+        }
+
+        form.file = file;
         form.mapping = {};
         form.date_format = '';
         form.clearErrors();
         stale = true;
-
-        if (form.file) {
-            send(false);
-        }
+        send(false);
     }
 
     function remap(change: { field?: string; column?: number | null; date_format?: string }): void {
@@ -97,21 +124,52 @@
 
 <AppHead title={t('Import fill-ups')} />
 
-<div class="flex w-full max-w-3xl flex-1 flex-col gap-4 p-4">
-    <div>
+<div class="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 p-4">
+    <div class="space-y-1">
+        <Link href={show(vehicle_id)} class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+            <ArrowLeft class="size-4" />
+            {vehicle_name}
+        </Link>
         <h1 class="text-xl font-semibold">{t('Import fill-ups')}</h1>
-        <TextLink href={show(vehicle_id)}>{vehicle_name}</TextLink>
     </div>
 
-    <p class="text-sm text-muted-foreground">
-        {t('Upload a CSV file, for example an export from another app. Distances must be in kilometres and fuel in litres. Nothing is saved until you confirm.')}
-    </p>
+    <Card class="py-0">
+        <CardContent class="p-4">
+            <div
+                role="group"
+                aria-label={t('CSV file')}
+                class="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed px-4 py-8 text-center {dragging
+                    ? 'border-primary bg-accent'
+                    : ''}"
+                ondragover={(event) => {
+                    event.preventDefault();
+                    dragging = true;
+                }}
+                ondragleave={() => (dragging = false)}
+                ondrop={drop}
+            >
+                <FileUp class="size-8 text-muted-foreground" />
+                <p class="text-sm font-medium break-all">{form.file?.name ?? t('Drop a CSV file here')}</p>
+                <Button variant={form.file ? 'secondary' : 'default'} disabled={form.processing} onclick={() => input?.click()}>
+                    {#if form.processing}<Spinner />{/if}
+                    {form.file ? t('Choose another file') : t('Choose file')}
+                </Button>
+                <input bind:this={input} type="file" accept=".csv,.txt,text/csv" class="hidden" onchange={choose} />
+                <InputError message={form.errors.file} />
+            </div>
+        </CardContent>
+    </Card>
 
-    <div class="grid gap-2">
-        <Label for="file">{t('CSV file')}</Label>
-        <Input id="file" type="file" accept=".csv,.txt,text/csv" onchange={choose} />
-        <InputError message={form.errors.file} />
-    </div>
+    {#if !shown}
+        <ul class="space-y-2 text-sm text-muted-foreground">
+            {#each hints as hint (hint)}
+                <li class="flex gap-2">
+                    <Check class="mt-0.5 size-4 shrink-0" />
+                    {t(hint)}
+                </li>
+            {/each}
+        </ul>
+    {/if}
 
     {#if shown}
         <div class="grid grid-cols-1 gap-3 rounded-lg border p-4 sm:grid-cols-2">
