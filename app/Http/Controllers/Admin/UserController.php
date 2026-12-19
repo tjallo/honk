@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\DeleteAccount;
+use App\Actions\InviteUser;
 use App\Data\Admin\AdminUserData;
 use App\Data\Admin\AdminUserPageData;
 use App\Data\Admin\AdminUsersPageData;
@@ -14,6 +15,7 @@ use App\Enums\AuditAction;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DeleteUserRequest;
+use App\Http\Requests\Admin\InviteUserRequest;
 use App\Http\Requests\Admin\QuotaRequest;
 use App\Http\Requests\Admin\RoleRequest;
 use App\Http\Requests\Admin\SuspendRequest;
@@ -24,11 +26,13 @@ use App\Modules\Ledger\Models\Expense;
 use App\Modules\Vehicles\Enums\AttachmentKind;
 use App\Modules\Vehicles\Enums\AttachmentStatus;
 use App\Modules\Vehicles\Models\Attachment;
+use App\Notifications\AccountDeleted;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -106,6 +110,13 @@ final class UserController extends Controller
         ));
     }
 
+    public function invite(InviteUserRequest $request, InviteUser $inviteUser, #[CurrentUser] User $admin): RedirectResponse
+    {
+        $inviteUser->handle($admin, $request->string('email')->toString());
+
+        return $this->done(__('Invitation sent.'));
+    }
+
     public function suspend(SuspendRequest $request, User $user, #[CurrentUser] User $admin): RedirectResponse
     {
         if ($user->is($admin) || $user->isAdmin()) {
@@ -138,8 +149,15 @@ final class UserController extends Controller
         return $this->done(__('Storage quota saved.'));
     }
 
-    public function verification(User $user, #[CurrentUser] User $admin): RedirectResponse
+    public function verification(User $user, InviteUser $inviteUser, #[CurrentUser] User $admin): RedirectResponse
     {
+        // A verification email needs a login, which someone who was only invited does not have yet.
+        if ($user->isInvited()) {
+            $inviteUser->handle($admin, $user->email);
+
+            return $this->done(__('Invitation sent.'));
+        }
+
         if ($user->hasVerifiedEmail()) {
             return $this->refuse(__('This email address is already verified.'));
         }
@@ -174,9 +192,12 @@ final class UserController extends Controller
             return $this->refuse(__('Admins cannot be deleted. Remove the admin role first.'));
         }
 
+        $reason = $request->string('reason')->toString();
+
         // Before the user is gone, so that the log keeps who it was.
-        AuditLog::record($admin, AuditAction::UserDeleted, $user);
+        AuditLog::record($admin, AuditAction::UserDeleted, $user, ['reason' => $reason]);
         $deleteAccount->handle($user);
+        Notification::route('mail', $user->email)->notify((new AccountDeleted($reason))->locale($user->locale));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('User deleted.')]);
 

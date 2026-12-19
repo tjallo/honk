@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LegalController;
@@ -29,6 +30,11 @@ Route::get('privacy', [LegalController::class, 'privacy'])->name('privacy');
 Route::get('terms', [LegalController::class, 'terms'])->name('terms');
 Route::get('/', LandingController::class)->name('welcome');
 Route::post('language', [LanguageController::class, 'update'])->middleware('throttle:30,1')->name('language.update');
+
+Route::middleware(['guest', 'signed', 'throttle:30,1'])->group(function () {
+    Route::get('invitation/{user}', [InvitationController::class, 'show'])->name('invitation.show');
+    Route::post('invitation/{user}', [InvitationController::class, 'store'])->name('invitation.store');
+});
 
 Route::middleware(['auth', 'verified', EnsureTwoFactorEnabled::class])->group(function () {
     Route::get('home', HomeController::class)->name('home');

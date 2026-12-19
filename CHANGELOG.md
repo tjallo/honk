@@ -4,6 +4,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Admins can invite a user by email, also while registration is closed. The link is valid for 7 days.
+- Deleting a user in the admin area now requires a reason. It is kept in the activity log and emailed to the user.
+
 ## [1.3.1] - 2026-12-16
 
 ### Changed

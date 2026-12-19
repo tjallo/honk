@@ -8,13 +8,16 @@
 </script>
 
 <script lang="ts">
-    import { Link, router } from '@inertiajs/svelte';
+    import { Form, Link, router } from '@inertiajs/svelte';
     import AppHead from '@/components/AppHead.svelte';
     import AdminNav from '@/components/admin/AdminNav.svelte';
+    import FormDialog from '@/components/FormDialog.svelte';
+    import InputError from '@/components/InputError.svelte';
     import { Badge } from '@/components/ui/badge';
     import { Button } from '@/components/ui/button';
     import { Card, CardContent } from '@/components/ui/card';
     import { Input } from '@/components/ui/input';
+    import { Label } from '@/components/ui/label';
     import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
     import {
         Table,
@@ -25,9 +28,11 @@
         TableRow,
     } from '@/components/ui/table';
     import { formatBytes, formatDate } from '@/lib/format';
-    import { show } from '@/routes/admin/users';
+    import { invite, show } from '@/routes/admin/users';
 
     let { users, page, last_page, total, search, filter, sort }: App.Data.Admin.AdminUsersPageData = $props();
+
+    let inviting = $state(false);
 
     // svelte-ignore state_referenced_locally
     let typed = $state(search);
@@ -65,6 +70,10 @@
             return t('Suspended');
         }
 
+        if (user.invited) {
+            return t('Invited');
+        }
+
         return user.verified ? t('Active') : t('Not verified');
     }
 </script>
@@ -72,7 +81,10 @@
 <AppHead title={t('Users')} />
 
 <div class="flex flex-1 flex-col gap-4 p-4">
-    <h1 class="text-xl font-semibold">{t('Users')}</h1>
+    <div class="flex items-center justify-between gap-2">
+        <h1 class="text-xl font-semibold">{t('Users')}</h1>
+        <Button onclick={() => (inviting = true)}>{t('Invite user')}</Button>
+    </div>
     <AdminNav />
 
     <form class="flex gap-2" onsubmit={(event) => { event.preventDefault(); go({ search: typed, page: 1 }); }}>
@@ -172,3 +184,24 @@
         </div>
     {/if}
 </div>
+
+{#if inviting}
+    <FormDialog title={t('Invite user')} onClose={() => (inviting = false)}>
+        <Form {...invite.form()} class="space-y-4" options={{ preserveScroll: true }} onSuccess={() => (inviting = false)}>
+            {#snippet children({ errors, processing })}
+                <p class="text-sm text-muted-foreground">
+                    {t('They receive an email with a link to create their account. The link is valid for 7 days.')}
+                </p>
+                <div class="grid gap-2">
+                    <Label for="email">{t('Email address')}</Label>
+                    <Input id="email" name="email" type="email" required autocomplete="off" />
+                    <InputError message={errors.email} />
+                </div>
+                <div class="flex justify-end gap-2">
+                    <Button variant="secondary" onclick={() => (inviting = false)}>{t('Cancel')}</Button>
+                    <Button type="submit" disabled={processing}>{t('Send invitation')}</Button>
+                </div>
+            {/snippet}
+        </Form>
+    </FormDialog>
+{/if}

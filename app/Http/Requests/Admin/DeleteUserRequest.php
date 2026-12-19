@@ -18,7 +18,10 @@ final class DeleteUserRequest extends FormRequest
     {
         $user = $this->route('user');
 
-        return ['email' => ['required', 'string', Rule::in([$user instanceof User ? $user->email : ''])]];
+        return [
+            'email' => ['required', 'string', Rule::in([$user instanceof User ? $user->email : ''])],
+            'reason' => ['required', 'string', 'max:500'],
+        ];
     }
 
     /**

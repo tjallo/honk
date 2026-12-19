@@ -53,6 +53,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read int|null $vehicles_count
  * @property-read int|string|null $storage_used
  * @property CarbonImmutable|null $terms_accepted_at
+ * @property CarbonImmutable|null $invited_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
@@ -129,6 +130,12 @@ final class User extends Authenticatable implements HasLocalePreference, MustVer
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
+    }
+
+    /** Invited by an admin and the link not used yet. */
+    public function isInvited(): bool
+    {
+        return $this->invited_at !== null && $this->email_verified_at === null;
     }
 
     public function isSuspended(): bool
@@ -221,6 +228,7 @@ final class User extends Authenticatable implements HasLocalePreference, MustVer
             'role' => UserRole::class,
             'suspended_at' => 'datetime',
             'terms_accepted_at' => 'datetime',
+            'invited_at' => 'datetime',
             'last_active_at' => 'datetime',
             'notify_mail' => 'boolean',
         ];

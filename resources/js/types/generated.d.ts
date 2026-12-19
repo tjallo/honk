@@ -78,6 +78,7 @@ readonly name: string,
 readonly email: string,
 readonly role: string,
 readonly verified: boolean,
+readonly invited: boolean,
 readonly two_factor: boolean,
 readonly suspended_at: string | null,
 readonly suspension_reason: string | null,
@@ -120,7 +121,7 @@ readonly created_at: string,
 }
 }
 namespace Enums {
-export type AuditAction = 'user.suspended' | 'user.unsuspended' | 'user.deleted' | 'user.promoted' | 'user.demoted' | 'user.quota_changed' | 'user.verification_resent';
+export type AuditAction = 'user.invited' | 'user.suspended' | 'user.unsuspended' | 'user.deleted' | 'user.promoted' | 'user.demoted' | 'user.quota_changed' | 'user.verification_resent';
 export type UserRole = 'user' | 'admin';
 }
 namespace Modules {

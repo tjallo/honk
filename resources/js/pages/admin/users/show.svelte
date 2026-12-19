@@ -118,7 +118,7 @@
         <Button variant="secondary" onclick={() => (dialog = 'quota')}>{t('Change storage quota')}</Button>
         {#if !user.verified}
             <Button variant="secondary" onclick={() => router.post(verification.url(user.id), {}, { preserveScroll: true })}>
-                {t('Resend verification email')}
+                {user.invited ? t('Resend invitation') : t('Resend verification email')}
             </Button>
         {/if}
         {#if !is_self}
@@ -219,6 +219,12 @@
                     <Label for="email">{t('Email address')}</Label>
                     <Input id="email" name="email" type="email" required autocomplete="off" placeholder={user.email} />
                     <InputError message={errors.email} />
+                </div>
+                <div class="grid gap-2">
+                    <Label for="reason">{t('Reason')}</Label>
+                    <Textarea id="reason" name="reason" maxlength={500} required />
+                    <p class="text-sm text-muted-foreground">{t('The user receives this reason by email.')}</p>
+                    <InputError message={errors.reason} />
                 </div>
                 <div class="flex justify-end gap-2">
                     <Button variant="secondary" onclick={() => (dialog = null)}>{t('Cancel')}</Button>
