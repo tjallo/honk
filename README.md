@@ -15,7 +15,7 @@ A tracker for your cars and motorcycles: fuel use, maintenance, costs, documents
 
 ## Use it
 
-Hosted: _the operator of your instance links it here_.
+Hosted: sign up at [honk.tjalle.nl](https://honk.tjalle.nl).
 
 Self-host: Docker Compose, one env file. See [docs/self-hosting.md](docs/self-hosting.md).
 

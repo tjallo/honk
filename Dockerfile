@@ -32,7 +32,7 @@ RUN composer dump-autoload \
     && php artisan typescript:transform
 
 FROM deps AS assets
-RUN npm run build
+RUN npm run build:ssr
 
 # The definition of done; `docker build --target ci .` fails when a check fails.
 # Built assets come first because page tests render the Vite manifest.
@@ -58,6 +58,9 @@ RUN groupadd --gid ${UID} honk \
     && useradd --uid ${UID} --gid honk --no-create-home --shell /usr/sbin/nologin honk
 COPY --from=vendor /app /app
 COPY --from=assets /app/public/build /app/public/build
+# Node renders the public pages on the server.
+COPY --from=assets /app/bootstrap/ssr /app/bootstrap/ssr
+COPY --from=node:24-trixie-slim /usr/local/bin/node /usr/local/bin/node
 COPY docker/entrypoint.sh /usr/local/bin/honk-entrypoint
 # Port 8080 needs no privileges; the file capability would stop it running with all capabilities dropped.
 RUN setcap -r /usr/local/bin/frankenphp \

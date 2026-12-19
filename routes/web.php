@@ -8,6 +8,7 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LegalController;
+use App\Http\Controllers\SeoController;
 use App\Http\Middleware\EnsureTwoFactorEnabled;
 use App\Modules\Documents\Http\Controllers\DocumentController;
 use App\Modules\Ledger\Http\Controllers\CategoryController;
@@ -30,6 +31,8 @@ Route::get('health', HealthController::class)->middleware('throttle:30,1')->name
 Route::get('privacy', [LegalController::class, 'privacy'])->name('privacy');
 Route::get('terms', [LegalController::class, 'terms'])->name('terms');
 Route::get('/', LandingController::class)->name('welcome');
+Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::post('language', [LanguageController::class, 'update'])->middleware('throttle:30,1')->name('language.update');
 
 Route::middleware(['guest', 'signed', 'throttle:30,1'])->group(function () {
