@@ -118,7 +118,7 @@
         <Button variant="secondary" onclick={() => (dialog = 'quota')}>{t('Change storage quota')}</Button>
         {#if !user.verified}
             <Button variant="secondary" onclick={() => router.post(verification.url(user.id), {}, { preserveScroll: true })}>
-                {t('Resend verification email')}
+                {user.invited ? t('Resend invitation') : t('Resend verification email')}
             </Button>
         {/if}
         {#if !is_self}

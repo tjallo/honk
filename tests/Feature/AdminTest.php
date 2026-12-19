@@ -7,12 +7,14 @@ use App\Enums\UserRole;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Notifications\AccountDeleted;
+use App\Notifications\AccountInvitation;
 use App\Notifications\VerifyEmailQueued;
 use Carbon\CarbonImmutable;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\URL;
 use Inertia\Testing\AssertableInertia as Assert;
 
 beforeEach(function () {
@@ -200,6 +202,60 @@ test('deleting a user needs their email and a reason, removes everything and mai
 
         return $to->routes['mail'] === 'member@example.com' && $message->subject === 'Je account is verwijderd' && in_array('Reden: Spam', $message->introLines, true);
     });
+});
+
+test('an admin can invite someone while registration is closed, and resend the link', function () {
+    Notification::fake();
+    config(['honk.registration' => false]);
+
+    $this->actingAs($this->member)->post(route('admin.users.invite'), ['email' => 'new@example.com'])->assertNotFound();
+    $this->actingAs($this->admin)->post(route('admin.users.invite'), ['email' => 'nope'])->assertSessionHasErrors('email');
+    $this->post(route('admin.users.invite'), ['email' => 'member@example.com'])->assertSessionHasErrors('email');
+    $this->post(route('admin.users.invite'), ['email' => 'New@Example.com'])->assertSessionHasNoErrors();
+
+    $invited = User::query()->where('email', 'new@example.com')->sole();
+    expect($invited->isInvited())->toBeTrue()
+        ->and($invited->categories()->count())->toBeGreaterThan(0)
+        ->and(AuditLog::query()->sole()->action)->toBe(AuditAction::UserInvited);
+
+    $this->post(route('admin.users.invite'), ['email' => 'new@example.com'])->assertSessionHasNoErrors();
+    $this->post(route('admin.users.verification', $invited))->assertSessionHasNoErrors();
+
+    expect(User::query()->count())->toBe(3);
+    Notification::assertSentToTimes($invited, AccountInvitation::class, 3);
+});
+
+test('an invitation link creates the account once', function () {
+    Notification::fake();
+    $this->actingAs($this->admin)->post(route('admin.users.invite'), ['email' => 'new@example.com']);
+    auth()->logout();
+
+    $invited = User::query()->where('email', 'new@example.com')->sole();
+    $link = (new AccountInvitation)->toMail($invited)->actionUrl;
+    $input = ['name' => 'Newcomer', 'password' => 'a-Long-passw0rd!', 'password_confirmation' => 'a-Long-passw0rd!', 'terms' => '1', 'timezone' => 'Europe/London'];
+
+    $this->get(route('invitation.show', $invited))->assertForbidden();
+    $this->get($link)->assertInertia(fn (Assert $page) => $page->component('auth/AcceptInvitation')->where('email', 'new@example.com'));
+    $this->post($link, [...$input, 'terms' => '0'])->assertSessionHasErrors('terms');
+    $this->post($link, $input)->assertRedirect(route('home'));
+
+    $this->assertAuthenticatedAs($invited);
+    expect($invited->refresh())->name->toBe('Newcomer')->currency->toBe('GBP')
+        ->and($invited->hasVerifiedEmail())->toBeTrue()
+        ->and($invited->terms_accepted_at)->not->toBeNull();
+
+    auth()->logout();
+    $this->post($link, $input)->assertForbidden();
+});
+
+test('an invitation link expires', function () {
+    $invited = User::factory()->unverified()->create();
+    $invited->forceFill(['invited_at' => now()])->save();
+    $link = URL::temporarySignedRoute('invitation.show', now()->addDays(AccountInvitation::VALID_DAYS), ['user' => $invited->id]);
+
+    CarbonImmutable::setTestNow(now()->addDays(8));
+
+    $this->get($link)->assertForbidden();
 });
 
 test('the activity page lists the log and filters by action', function () {

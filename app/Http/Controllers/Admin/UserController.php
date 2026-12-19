@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\DeleteAccount;
+use App\Actions\InviteUser;
 use App\Data\Admin\AdminUserData;
 use App\Data\Admin\AdminUserPageData;
 use App\Data\Admin\AdminUsersPageData;
@@ -14,6 +15,7 @@ use App\Enums\AuditAction;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DeleteUserRequest;
+use App\Http\Requests\Admin\InviteUserRequest;
 use App\Http\Requests\Admin\QuotaRequest;
 use App\Http\Requests\Admin\RoleRequest;
 use App\Http\Requests\Admin\SuspendRequest;
@@ -108,6 +110,13 @@ final class UserController extends Controller
         ));
     }
 
+    public function invite(InviteUserRequest $request, InviteUser $inviteUser, #[CurrentUser] User $admin): RedirectResponse
+    {
+        $inviteUser->handle($admin, $request->string('email')->toString());
+
+        return $this->done(__('Invitation sent.'));
+    }
+
     public function suspend(SuspendRequest $request, User $user, #[CurrentUser] User $admin): RedirectResponse
     {
         if ($user->is($admin) || $user->isAdmin()) {
@@ -140,8 +149,15 @@ final class UserController extends Controller
         return $this->done(__('Storage quota saved.'));
     }
 
-    public function verification(User $user, #[CurrentUser] User $admin): RedirectResponse
+    public function verification(User $user, InviteUser $inviteUser, #[CurrentUser] User $admin): RedirectResponse
     {
+        // A verification email needs a login, which someone who was only invited does not have yet.
+        if ($user->isInvited()) {
+            $inviteUser->handle($admin, $user->email);
+
+            return $this->done(__('Invitation sent.'));
+        }
+
         if ($user->hasVerifiedEmail()) {
             return $this->refuse(__('This email address is already verified.'));
         }

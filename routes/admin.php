@@ -15,6 +15,7 @@ Route::middleware(['auth', 'verified', EnsureAdmin::class, EnsureTwoFactorEnable
         Route::get('activity', ActivityController::class)->name('activity');
 
         Route::get('users', [UserController::class, 'index'])->name('users.index');
+        Route::post('users/invite', [UserController::class, 'invite'])->middleware('throttle:30,1')->name('users.invite');
         Route::get('users/{user}', [UserController::class, 'show'])->name('users.show');
         Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
         Route::post('users/{user}/suspend', [UserController::class, 'suspend'])->name('users.suspend');

@@ -133,6 +133,9 @@ function isolationCases(array $a, array $b): array
 
 /** Routes that have no id of their own to protect, or that take their ids in the body (see the next test). */
 const ISOLATION_EXEMPT = [
+    // Guests only, behind a signed link; covered in AdminTest.
+    'invitation.show', 'invitation.store',
+
     'attachments.store', 'expenses.store', 'recurring.store', 'documents.store', 'categories.store', 'fuel-grades.store',
     'vehicles.store', 'notifications.read-all', 'user-password.update', 'profile.update', 'profile.destroy',
     'locale.update', 'notification-settings.update', 'notification-settings.test', 'password.confirm', 'password.confirmation',
