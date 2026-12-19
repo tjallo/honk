@@ -688,11 +688,17 @@
     "Date format": "Datumnotatie",
     "Not in the file": "Niet in het bestand",
     "Import fill-ups": "Tankbeurten importeren",
-    "Upload a CSV file, for example an export from another app. Distances must be in kilometres and fuel in litres. Nothing is saved until you confirm.": "Upload een CSV-bestand, bijvoorbeeld een export uit een andere app. Afstanden moeten in kilometers zijn en brandstof in liters. Er wordt niets opgeslagen tot je bevestigt.",
     "CSV file": "CSV-bestand",
     "Ready to import: :ready. Already there: :duplicates. Unreadable: :invalid.": "Klaar om te importeren: :ready. Al aanwezig: :duplicates. Onleesbaar: :invalid.",
     "Line :line: cannot read “:field”.": "Regel :line: “:field” is niet te lezen.",
     "Partial fill-up": "Gedeeltelijk getankt",
     "Import": "Importeren",
-    "Missed a fill-up before this one": "Een eerdere tankbeurt overgeslagen"
+    "Missed a fill-up before this one": "Een eerdere tankbeurt overgeslagen",
+    "Drop a CSV file here": "Sleep hier een CSV-bestand heen",
+    "Choose file": "Bestand kiezen",
+    "Choose another file": "Ander bestand kiezen",
+    "A CSV file, for example an export from another app.": "Een CSV-bestand, bijvoorbeeld een export uit een andere app.",
+    "Each row needs a date, odometer reading, litres and a price.": "Elke regel heeft een datum, kilometerstand, aantal liters en een prijs nodig.",
+    "Distances in kilometres, fuel in litres.": "Afstanden in kilometers, brandstof in liters.",
+    "You see a preview first. Nothing is saved until you confirm.": "Je ziet eerst een voorbeeld. Er wordt niets opgeslagen tot je bevestigt."
 }
