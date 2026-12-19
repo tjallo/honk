@@ -1,9 +1,14 @@
 # syntax=docker/dockerfile:1
 
-# Pinned: a later build of this tag dropped pecl, which install-php-extensions needs for imagick.
-FROM dunglas/frankenphp:1-php8.6-trixie@sha256:daa6a68f8d59f5d09a1d0ea981e8193c6a9edb8ea81b3071d2b9915fb1b1ba69 AS base
+FROM dunglas/frankenphp:1-php8.6-trixie AS base
+# install-php-extensions downloads PEAR (for imagick) from pear.php.net, which can answer with an empty file.
+ADD --checksum=sha256:a71349da29f1a6e3f0792695b167e582375a93c70c0e9d35e7c4675697c5f039 \
+    https://raw.githubusercontent.com/pear/pearweb_phars/72aa5f771f56aaf826641b21159453f993e44450/install-pear-nozlib.phar /tmp/install-pear.phar
 # imagick 3.8 still uses XtOffsetOf, a C macro PHP 8.6 removed.
-RUN CFLAGS='-g -O2 -DXtOffsetOf=offsetof' install-php-extensions bcmath imagick intl mbstring pcntl pdo_pgsql zip
+RUN php -n -dshort_open_tag=0 -derror_reporting=1803 -dmemory_limit=-1 /tmp/install-pear.phar \
+        -d "$(php-config --prefix)/lib/php" -b "$(php-config --prefix)/bin" \
+    && rm /tmp/install-pear.phar \
+    && CFLAGS='-g -O2 -DXtOffsetOf=offsetof' install-php-extensions bcmath imagick intl mbstring pcntl pdo_pgsql zip
 # Thumbnails: ffmpeg for video frames, Ghostscript for PDF pages, libde265 for HEIC photos.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg ghostscript libheif-plugin-libde265 \
