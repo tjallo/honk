@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-19
+
 ### Added
 
 - Import fill-ups from a CSV file, with a preview and editable column mapping.
