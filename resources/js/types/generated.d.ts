@@ -311,6 +311,33 @@ readonly in_use: boolean,
 export type FuelGradesPageData = {
 readonly grades: App.Modules.Vehicles.Data.FuelGradeData[],
 };
+export type FuelImportErrorData = {
+readonly line: number,
+readonly field: string,
+};
+export type FuelImportPageData = {
+readonly vehicle_id: number,
+readonly vehicle_name: string,
+readonly preview: App.Modules.Vehicles.Data.FuelImportPreviewData | null,
+};
+export type FuelImportPreviewData = {
+readonly headers: string[],
+readonly mapping: Record<string, number | null>,
+readonly date_format: string,
+readonly ready: number,
+readonly duplicates: number,
+readonly invalid: number,
+readonly sample: App.Modules.Vehicles.Data.FuelImportRowData[],
+readonly errors: App.Modules.Vehicles.Data.FuelImportErrorData[],
+};
+export type FuelImportRowData = {
+readonly date: string,
+readonly odometer_km: number,
+readonly litres: string,
+readonly amount_cents: number,
+readonly is_full: boolean,
+readonly station: string | null,
+};
 export type HomePageData = {
 readonly vehicles: App.Modules.Vehicles.Data.VehicleSummaryData[],
 readonly drafts: App.Modules.Vehicles.Data.DraftFillUpData[],

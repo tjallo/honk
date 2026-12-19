@@ -6,6 +6,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 
+- Import fill-ups from a CSV file, with a preview and editable column mapping.
+- Honk can be installed on a phone's home screen, with a shortcut to log a fill-up.
 - Admins can invite a user by email, also while registration is closed. The link is valid for 7 days.
 - Deleting a user in the admin area now requires a reason. It is kept in the activity log and emailed to the user.
 
