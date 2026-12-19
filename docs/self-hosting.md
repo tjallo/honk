@@ -32,6 +32,10 @@ files.example.com {
 
 Browsers upload files straight to the files address, so it must be reachable from them over HTTPS.
 
+## Server-side rendering
+
+The app container also runs a small Node process that renders the landing, privacy and terms pages for search engines. Set `INERTIA_SSR_ENABLED=false` to turn it off.
+
 ## Upgrade
 
 ```bash

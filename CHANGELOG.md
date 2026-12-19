@@ -6,6 +6,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 
+- The landing, privacy and terms pages are rendered on the server. The image now contains Node and runs it next to the web server; set `INERTIA_SSR_ENABLED=false` to turn it off.
+- Search engine and link preview support: descriptions and preview tags on the public pages, a sitemap, and `noindex` on everything else.
 - Admins can invite a user by email, also while registration is closed. The link is valid for 7 days.
 - Deleting a user in the admin area now requires a reason. It is kept in the activity log and emailed to the user.
 

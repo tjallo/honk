@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Inertia\Inertia;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -38,6 +39,8 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Only the public pages: that is what search engines see.
+        Inertia::disableSsr(fn (): bool => ! config()->boolean('inertia.ssr.enabled') || ! request()->routeIs('welcome', 'privacy', 'terms'));
         $this->configureDefaults();
 
         RateLimiter::for('uploads', function (Request $request): Limit {
