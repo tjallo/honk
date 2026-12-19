@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 
-FROM dunglas/frankenphp:1-php8.6-trixie AS base
+# Pinned: a later build of this tag dropped pecl, which install-php-extensions needs for imagick.
+FROM dunglas/frankenphp:1-php8.6-trixie@sha256:daa6a68f8d59f5d09a1d0ea981e8193c6a9edb8ea81b3071d2b9915fb1b1ba69 AS base
 # imagick 3.8 still uses XtOffsetOf, a C macro PHP 8.6 removed.
 RUN CFLAGS='-g -O2 -DXtOffsetOf=offsetof' install-php-extensions bcmath imagick intl mbstring pcntl pdo_pgsql zip
 # Thumbnails: ffmpeg for video frames, Ghostscript for PDF pages, libde265 for HEIC photos.
