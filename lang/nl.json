@@ -1,4 +1,7 @@
 {
+    "Fuel and maintenance tracker for cars and motorcycles": "Brandstof- en onderhoudslogboek voor auto's en motoren",
+    "How Honk handles your data.": "Hoe Honk met je gegevens omgaat.",
+    "The rules for using Honk.": "De regels voor het gebruik van Honk.",
     ":count in the last 30 days": ":count in de laatste 30 dagen",
     ":count users": ":count gebruikers",
     ":count verified": ":count geverifieerd",
@@ -601,7 +604,6 @@
     "Total cost of ownership": "Totale bezitskosten",
     "Total litres": "Liters totaal",
     "Total price (€)": "Totaalprijs (€)",
-    "Track your car and motorcycle": "Houd je auto en motor bij",
     "Two-factor authentication": "Tweestapsverificatie",
     "Two-factor authentication enabled": "Tweestapsverificatie staat aan",
     "Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.": "Tweestapsverificatie staat nu aan. Scan de QR-code of vul de instelsleutel in je authenticator-app in.",

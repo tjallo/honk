@@ -29,13 +29,16 @@ export default defineConfig({
                 }),
             ],
         }),
-        inertia(),
+        // Only the app itself asks for rendering, and other containers share its networks.
+        inertia({ ssr: { host: '127.0.0.1' } }),
         tailwindcss(),
         svelte(),
         wayfinder({
             formVariants: true,
         }),
     ]),
+    // The production image has Node but no node_modules.
+    ssr: { noExternal: true },
     server: {
         watch: {
             ignored: [
